@@ -1,0 +1,20 @@
+name: 프로젝트 정지 방지
+
+# Supabase 무료 플랜은 7일 동안 활동이 적으면 일시정지된다.
+# 백업이 실패한 주에도 살아 있도록 따로 주 2회 DB를 건드린다.
+on:
+  schedule:
+    - cron: '10 2 * * 1,4'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: DB 깨우기
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+          psql "$SUPABASE_DB_URL" -At -c "SELECT 'alive', now()"
