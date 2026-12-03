@@ -117,7 +117,7 @@ drop policy if exists p_self on public.profiles;
 create policy p_self on public.profiles for all using (id = auth.uid()) with check (id = auth.uid());
 
 drop policy if exists t_read on public.trips;
-create policy t_read on public.trips for select using (public.is_trip_user(id));
+create policy t_read on public.trips for select using (owner = auth.uid() or public.is_trip_user(id));
 drop policy if exists t_insert on public.trips;
 create policy t_insert on public.trips for insert with check (owner = auth.uid());
 drop policy if exists t_update on public.trips;
