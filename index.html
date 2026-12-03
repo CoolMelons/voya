@@ -183,6 +183,7 @@ nav.tabs a.on svg{color:var(--pri)}
 .lpin{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 "Space Grotesk",sans-serif;color:#fff;background:#2340ff;border:3px solid #fff;box-shadow:0 3px 10px rgb(0 0 0/.3)}
 .lpin.food{background:#e3401d}.lpin.anc{border-radius:10px;background:#12141a}
 .leaflet-container{font:inherit}.leaflet-control-attribution{font-size:10px}
+.dk{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
 .lfit{position:absolute;right:12px;top:12px;z-index:500;box-shadow:var(--sh)}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -382,7 +383,7 @@ function drawMap(){const el=$('#lmap');if(!el)return;if(!window.L){el.innerHTML=
   if(LM){LM.remove();LM=null}
   const dark=matchMedia('(prefers-color-scheme: dark)').matches;
   LM=L.map(el,{zoomControl:false,attributionControl:true});L.control.zoom({position:'bottomright'}).addTo(LM);
-  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`,{maxZoom:19,subdomains:'abcd',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(LM);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',className:dark?'dk':''}).addTo(LM);
   const d=ui.mapDay;const{s,e}=anchors(d);const ps=dayPlaces(d);const pts=[];
   if(hasLL(s))pts.push({p:s,t:s.kind==='air'?'✈':'H',c:'anc'});ps.forEach((p,i)=>{if(hasLL(p))pts.push({p,t:String(i+1),c:p.kind==='맛집'||p.kind==='카페'?'food':''})});if(hasLL(e))pts.push({p:e,t:e.kind==='air'?'✈':'H',c:'anc'});
   const ll=pts.map(x=>[+x.p.lat,+x.p.lng]);
