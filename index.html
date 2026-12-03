@@ -232,6 +232,7 @@ button.gear{min-height:44px;width:44px;padding:0;background:transparent;color:va
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sb"></div></div>
 <input type="file" id="rcpt" accept="image/*" hidden><input type="file" id="cover" accept="image/*" hidden>
 <div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script>
 {
 const AP={ICN:['인천',37.4602,126.4407],GMP:['김포',37.5583,126.7906],PUS:['김해',35.1795,128.9382],CJU:['제주',33.5113,126.493],NRT:['나리타',35.772,140.3929],HND:['하네다',35.5494,139.7798],KIX:['간사이',34.4347,135.244],ITM:['이타미',34.7855,135.4382],FUK:['후쿠오카',33.5859,130.4506],CTS:['신치토세',42.7752,141.6923],OKA:['나하',26.1958,127.6459],NGO:['주부',34.8584,136.8054],TPE:['타오위안',25.0797,121.2342],TSA:['쑹산',25.0694,121.5525],HKG:['홍콩',22.308,113.9185],MFM:['마카오',22.1496,113.5915],PVG:['푸둥',31.1443,121.8083],PEK:['베이징',40.0799,116.6031],SIN:['창이',1.3644,103.9915],BKK:['수완나품',13.69,100.7501],DMK:['돈므앙',13.9126,100.6068],CNX:['치앙마이',18.7668,98.9626],HKT:['푸껫',8.1132,98.3169],DAD:['다낭',16.0439,108.1994],SGN:['떤선녓',10.8188,106.6519],HAN:['노이바이',21.2212,105.8072],CXR:['깜라인',11.9982,109.2194],PQC:['푸꾸옥',10.1698,103.9931],CEB:['막탄세부',10.3075,123.9794],MNL:['마닐라',14.5086,121.0198],KUL:['쿠알라룸푸르',2.7456,101.7072],DPS:['발리',-8.7482,115.1675],GUM:['괌',13.4834,144.7959],SPN:['사이판',15.119,145.729],LHR:['히스로',51.47,-0.4543],CDG:['샤를드골',49.0097,2.5479],FRA:['프랑크푸르트',50.0379,8.5622],VIE:['빈',48.1103,16.5697],FCO:['피우미치노',41.8003,12.2389],BCN:['바르셀로나',41.2974,2.0833],JFK:['JFK',40.6413,-73.7781],LAX:['LA',33.9416,-118.4085],SFO:['샌프란시스코',37.6213,-122.379],HNL:['호놀룰루',21.3187,-157.9225],SYD:['시드니',-33.9399,151.1753]};
@@ -255,7 +256,7 @@ const SEED_RATES={KRW:1,USD:1342.4,EUR:1474.13,JPY:8.4374,CNY:201.72,SGD:1040,TH
 const EST=['SGD','THB','VND','TWD','HKD','PHP','GBP'];
 const AVC=['#3550ff','#ec4a24','#0a9b9b','#d29a00','#7a4cff','#d6336c','#2f8f4e','#7b8494'];
 
-const uid=()=>Math.random().toString(36).slice(2,9);
+const uid=()=>{const a=new Uint8Array(9);crypto.getRandomValues(a);return [...a].map(x=>(x%36).toString(36)).join('')+Date.now().toString(36).slice(-3)};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
@@ -299,8 +300,8 @@ const EN={'여행':'Trip','일정':'Plan','지도':'Map','경비':'Expenses','�
 '이 기기':'This device','동기화됨':'Synced','반영':'Apply','무시':'Dismiss','등록 정보와 정기 스케줄이 같아요.':'Matches the regular schedule.',
 '저장했어요':'Saved','복사했어요':'Copied','백업을 복사했어요':'Backup copied','복사가 막혔어요':'Copy was blocked','복원했어요':'Restored','백업 형식이 아니에요':'Not a valid backup','반영했어요':'Applied','환율을 갱신했어요':'Rates updated','환율을 받지 못했어요 (오프라인?)':'Couldn’t fetch rates (offline?)','AI를 켰어요':'AI on','AI를 껐어요':'AI off',
 '금액을 확인해주세요':'Check the amount','나눌 사람을 한 명 이상 고르세요':'Pick at least one person','편명과 날짜는 꼭 넣어주세요':'Flight number and date are required','체크아웃이 체크인보다 늦어야 해요':'Check-out must be after check-in','좌표를 읽지 못했어요':'Couldn’t read coordinates','장소 이름을 넣어주세요':'Enter a place name','이름을 먼저 넣어주세요':'Enter a name first','편명을 먼저 넣어주세요':'Enter the flight number first','여행 날짜를 먼저 정하세요':'Set the trip dates first','동행자를 한 명 이상 넣어주세요':'Add at least one traveller','종료일이 시작일보다 빨라요':'End date is before start date','좌표가 있는 장소가 2곳 이상이어야 해요':'Need at least 2 places with locations',
-'설정에서 Anthropic API 키를 넣으면 AI를 쓸 수 있어요':'Add an Anthropic API key in settings to use AI','API 키가 올바르지 않아요':'Invalid API key','요청이 많아요. 잠시 뒤 다시 시도하세요':'Too many requests. Try again shortly','AI 사용 권한이 없어요':'AI not permitted','AI 응답을 읽지 못했어요':'Couldn’t read the AI response','AI 추정 위치예요. 확인 후 저장하세요':'AI-estimated location. Check before saving','위치를 확신하지 못했어요. 구글 지도 링크를 붙여넣어 주세요':'Location uncertain. Paste a Google Maps link instead','영수증에서 읽었어요. 확인 후 저장하세요':'Read from receipt. Check, then save','조회 중…':'Looking up…','방문 순서 지도':'Route map','끌어서 순서 바꾸기':'Drag to reorder','송금 완료':'Mark as paid','추가':'Add','내 여행':'My trips','여행 중':'Travelling now','다가오는 여행':'Upcoming','지난 여행':'Past trips','새 여행 만들기':'Plan a new trip','도시와 날짜만 고르면 돼요':'Just pick a city and dates','아직 여행이 없어요.':'No trips yet.','시간 (선택)':'Time (optional)','체크인 시간 (선택)':'Check-in time (optional)','체크아웃 시간 (선택)':'Check-out time (optional)','시간은 직접 넣은 것만 보여요 · 이동시간은 직선거리 기반 추정':'Only times you enter are shown · travel times estimated from straight-line distance'};
-const RX=[[/^도보 (\d+)분$/,'Walk $1 min'],[/^대중교통 (\d+)분$/,'Transit $1 min'],[/^택시 (\d+)분$/,'Taxi $1 min'],[/^(\S+) 도착$/,'$1 arrives'],[/^(\S+) 출발 · 2시간 전 공항 도착$/,'$1 departs · be at the airport 2 h before'],
+'설정에서 Anthropic API 키를 넣으면 AI를 쓸 수 있어요':'Add an Anthropic API key in settings to use AI','API 키가 올바르지 않아요':'Invalid API key','요청이 많아요. 잠시 뒤 다시 시도하세요':'Too many requests. Try again shortly','AI 사용 권한이 없어요':'AI not permitted','AI 응답을 읽지 못했어요':'Couldn’t read the AI response','AI 추정 위치예요. 확인 후 저장하세요':'AI-estimated location. Check before saving','위치를 확신하지 못했어요. 구글 지도 링크를 붙여넣어 주세요':'Location uncertain. Paste a Google Maps link instead','영수증에서 읽었어요. 확인 후 저장하세요':'Read from receipt. Check, then save','조회 중…':'Looking up…','방문 순서 지도':'Route map','끌어서 순서 바꾸기':'Drag to reorder','송금 완료':'Mark as paid','추가':'Add','계정':'Account','로그아웃':'Sign out','링크 받기':'Send link','이메일 주소':'Email address','다른 이메일로':'Use another email','여행이 서버에 저장되고 동행자와 실시간으로 공유돼요.':'Trips are saved to the server and shared live with your companions.','로그인하면 여행이 서버에 저장되고, 동행자를 초대해 함께 쓸 수 있어요.':'Sign in to save trips to the server and invite companions to edit together.','서버 연결 전이라 이 기기에만 저장돼요.':'Not connected to the server; saved on this device only.','동행자 초대':'Invite companions','링크를 받은 사람이 로그인하면 이 여행을 같이 편집할 수 있어요.':'Anyone who opens the link and signs in can edit this trip with you.','초대 링크 보내기':'Send invite link','이 여행은 아직 이 기기에만 있어요.':'This trip is only on this device so far.','이 기기의 여행 올리기':'Upload trips from this device','로그인 전에 만든 여행이 있어요. 계정에 올릴 여행을 고르세요. 예시 여행은 기본으로 빠져 있어요.':'You have trips made before signing in. Choose which to upload; the sample trip is unticked.','나중에':'Later','올리기':'Upload','로그인했어요':'Signed in','로그아웃했어요':'Signed out','초대 링크를 복사했어요':'Invite link copied','여행에 참여했어요':'Joined the trip','초대 링크가 올바르지 않아요':'Invalid invite link','로그인하면 초대받은 여행에 들어가요':'Sign in to join the trip you were invited to','이메일 주소를 확인해주세요':'Check the email address','잠시 뒤 다시 시도하세요':'Try again shortly','메일을 보내지 못했어요':"Couldn't send the email",'계정에 올렸어요':'Uploaded to your account','서버에서 지우지 못했어요':"Couldn't delete on the server",'저장 중':'Saving','동기화 실패':'Sync failed','불러오는 중':'Loading','이 기기에서':'on this device','내 여행':'My trips','여행 중':'Travelling now','다가오는 여행':'Upcoming','지난 여행':'Past trips','새 여행 만들기':'Plan a new trip','도시와 날짜만 고르면 돼요':'Just pick a city and dates','아직 여행이 없어요.':'No trips yet.','시간 (선택)':'Time (optional)','체크인 시간 (선택)':'Check-in time (optional)','체크아웃 시간 (선택)':'Check-out time (optional)','시간은 직접 넣은 것만 보여요 · 이동시간은 직선거리 기반 추정':'Only times you enter are shown · travel times estimated from straight-line distance'};
+const RX=[[/^(.+)로 로그인 링크를 보냈어요\. 메일을 열고$/,'Sign-in link sent to $1. Open the email and tap the link'],[/^링크를 누르면 로그인돼요\.$/,'to sign in.'],[/^도보 (\d+)분$/,'Walk $1 min'],[/^대중교통 (\d+)분$/,'Transit $1 min'],[/^택시 (\d+)분$/,'Taxi $1 min'],[/^(\S+) 도착$/,'$1 arrives'],[/^(\S+) 출발 · 2시간 전 공항 도착$/,'$1 departs · be at the airport 2 h before'],
 [/^(\d+)박$/,'$1 nights'],[/^(.+) · (\d+)박 (\d+)일 · (\d+)명$/,(m,a,b,c,d)=>`${a} · ${b} night${b==1?'':'s'} · ${c} day${c==1?'':'s'} · ${d} ${d==1?'person':'people'}`],[/^(.*)(\d+)박 (\d+)일$/,'$1$2 nights · $3 days'],[/^여행 (\d+)일차$/,'Day $1 of trip'],[/^(\d+)곳$/,'$1 places'],[/^(\d+)곳 · ([\d.]+)km$/,'$1 places · $2 km'],
 [/^하루 시작 (\S+) · 이동시간은 직선거리 기반 추정$/,'Day starts $1 · travel times estimated from straight-line distance'],
 [/^(\d+)일 기준 관광지 (\d+) \+ 맛집 (\d+), 숙소 근처 우선$/,'$2 sights + $3 food spots for $1 days, near your stay first'],[/^추천 (\d+)곳$/,'$1 picks'],
@@ -335,7 +336,7 @@ const av=m=>`<span class="av" style="background:${avc(m)}">${esc([...m][0]||'?')
 function demo(){
   const m=['루퍼트','민지','준호','서연'];
   const P=(day,name,kind,lat,lng,ord,time)=>({id:uid(),day,name,kind,lat,lng,ord,stay:KINDS[kind]||60,time:time||'',memo:''});
-  return {id:uid(),demo:true,
+  return {id:uid(),demo:true,isDemo:true,
     trip:{name:'오사카 겨울 여행',cityId:'osaka',city:'오사카',country:'일본',start:'2027-01-14',end:'2027-01-17',members:m,dayStart:'09:30'},
     flights:[
       {id:uid(),no:'KE723',date:'2027-01-14',from:'ICN',to:'KIX',dep:'09:05',arr:'10:55',depT:'T2',arrT:'T1',pnr:''},
@@ -368,8 +369,8 @@ let db=null,docRef=null,sample=null,saveT=null,lastPush=0,imgOK=false;
 const ui={tab:'trips',mapDay:null,recs:null,recBusy:false,mode:'today',wv:'spend',fchk:{},fres:{},sheet:null};
 const setSync=(s,ok)=>{const e=$('#sync');e.classList.toggle('ok',!!ok);e.lastChild.textContent=s};
 
-function save(){S.ts=Date.now();T.demo=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-  clearTimeout(saveT);setSync('이 기기',true)}
+function save(){S.ts=Date.now();if(T)T.demo=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(sb&&user)queuePush();else setSync('이 기기',true)}
 async function push(){try{lastPush=S.ts;await docRef.set({json:JSON.stringify(S),ts:S.ts});setSync('동기화됨',true)}catch(e){setSync('동기화 실패')}}
 const snapVal=s=>{if(!s)return null;if(typeof s.data==='function')return s.data();if(s.data&&typeof s.data==='object')return s.data;return s};
 function takeRemote(v){if(!v||!v.json||v.ts<=S.ts||v.ts===lastPush)return;try{const n=JSON.parse(v.json);if(n&&n.trips){Object.values(n.trips).forEach(norm);S=n;if(!S.trips[S.cur])S.cur=Object.keys(S.trips)[0];T=S.trips[S.cur];try{localStorage.setItem(KEY,v.json)}catch(e){}if(!ui.sheet)render();setSync('동기화됨',true)}}catch(e){}}
@@ -556,6 +557,10 @@ const SH={
  trips(){return `<h3>내 여행</h3>${Object.values(S.trips).sort((a,b)=>b.trip.start.localeCompare(a.trip.start)).map(t=>`<button class="opt" data-act="tripgo" data-id="${t.id}"><span class="hic" style="${t.id===S.cur?'background:var(--pri);color:var(--on)':''}">${esc([...(cityLabel(t)||t.trip.name)][0]||'?')}</span><span><b>${esc(t.trip.name)}</b><br><span class="sub">${esc(cityLabel(t))} · ${esc(md(t.trip.start))} – ${esc(md(t.trip.end))}</span></span></button>`).join('')}
   <button class="soft wide" style="margin-top:8px" data-act="tripnew">+ 새 여행</button>`},
  settings(){const fixed=['KRW',...MAJOR];return `<h3>설정</h3>
+  <div class="f" style="font-size:13px;color:var(--mute);font-weight:500;margin-bottom:6px">계정</div>
+  ${!sb?'<p class="note" style="margin:0 0 14px">서버 연결 전이라 이 기기에만 저장돼요.</p>':user?`<div class="setrow" style="border:0;padding-top:4px"><span>${esc(user.email||'')}</span><button class="sm" data-act="logout">로그아웃</button></div><p class="note" style="margin:0 0 14px">여행이 서버에 저장되고 동행자와 실시간으로 공유돼요.</p>`
+   :otpSent?`<p class="note" style="margin:0 0 8px">${esc(otpSent)}로 로그인 링크를 보냈어요. 메일을 열고 <b>이 기기에서</b> 링크를 누르면 로그인돼요.</p><button class="ghost sm" data-act="otpreset" style="margin:0 0 14px">다른 이메일로</button>`
+   :`<div class="row" style="flex-wrap:nowrap"><input id="li_email" type="email" autocomplete="email" placeholder="이메일 주소"><button class="pri" data-act="login">링크 받기</button></div>${SB_GOOGLE?'<button class="wide" style="margin-top:8px" data-act="google">Google로 계속하기</button>':''}<p class="note" style="margin:8px 0 14px">로그인하면 여행이 서버에 저장되고, 동행자를 초대해 함께 쓸 수 있어요.</p>`}
   <div class="f" style="font-size:13px;color:var(--mute);font-weight:500;margin-bottom:6px">언어</div><div class="seg"><button class="${LANG==='ko'?'on':''}" data-act="lang" data-l="ko">한국어</button><button class="${LANG==='en'?'on':''}" data-act="lang" data-l="en">English</button></div>
   <div class="f" style="font-size:13px;color:var(--mute);font-weight:500;margin:20px 0 6px">통화</div>
   <p class="note" style="margin:0 0 8px">기본 통화와 여행지 통화는 항상 들어가요. 자주 쓰는 통화만 더 추가하세요.</p>
@@ -572,7 +577,8 @@ const SH={
   <label class="f">동행자 (쉼표로 구분)<input id="t_mem" value="${esc(t.members.join(', '))}"></label>
   <label class="f">여행 이름 (선택)<input id="t_name" value="${esc(t.name)}" placeholder="비우면 '도시 여행'으로 저장"></label>
   ${isNew?'':`<div class="g2"><label class="f">예산 (원)<input id="t_bud" inputmode="numeric" value="${T.budget||''}" placeholder="없음"></label><label class="f">카드 수수료 %<input id="t_fee" inputmode="decimal" value="${T.fee||''}" placeholder="0"></label></div><p class="note" style="margin:0">카드 수수료는 원화가 아닌 통화를 카드로 결제한 지출에만 붙어요.</p>
-  ${T.cover?`<button data-act="coverreset">기본 도시 사진으로 되돌리기</button>`:''}`}
+  ${T.cover?`<button data-act="coverreset">기본 도시 사진으로 되돌리기</button>`:''}
+  ${user&&T.remote&&T.invite?`<div class="card" style="background:var(--pri2);box-shadow:none;margin:4px 0"><b>동행자 초대</b><p class="note" style="margin:4px 0 10px">링크를 받은 사람이 로그인하면 이 여행을 같이 편집할 수 있어요.</p><button class="pri wide" data-act="invite">초대 링크 보내기</button></div>`:user&&!T.remote?'<p class="note" style="margin:0">이 여행은 아직 이 기기에만 있어요.</p>':''}`}
   </div>${acts([isNew?'tripcreate':'tripsave'],!isNew&&Object.keys(S.trips).length>1?['tripdel',T.id]:null)}`},
  flight(f){f=f||{};return `<h3>${f.id?'항공권 수정':'항공권 추가'}</h3><div class="stack"><div class="g2"><label class="f">편명<input id="f_no" value="${esc(f.no)}" placeholder="KE723" autocapitalize="characters"></label><label class="f">운항일<input type="date" id="f_date" value="${esc(f.date||T.trip.start)}"></label></div>
   <button class="soft wide" data-act="fai" ${sample?'':'disabled'}>AI로 나머지 채우기</button><p class="note" id="f_msg" style="margin:0"></p>
@@ -597,6 +603,7 @@ const SH={
   <p class="note">${esc(S.fxSrc||"기본값: 하나은행 2026-11-27 재정환율(USD·EUR·JPY·CNY), 나머지 대략값")}. 앱을 열 때 하루 한 번 자동으로 갱신하고, 직접 고친 값은 다음 갱신 때 덮어써져요.</p><div class="acts"><button data-act="fx">지금 환율 받기</button><button class="pri" data-act="close">완료</button></div>`},
  key(){return `<h3>AI 설정</h3><div class="stack"><label class="f">Anthropic API 키<input id="k_key" type="password" value="${esc(getKey())}" placeholder="sk-ant-..." autocomplete="off"></label><label class="f">모델<input id="k_model" value="${esc(localStorage.getItem('voya-model')||'claude-sonnet-5-5')}"></label>
   <p class="note" style="margin:0">추천, 위치 찾기, 편명 채우기, 영수증 읽기에 쓰여요. 키는 이 기기 브라우저에만 저장되고 Anthropic API로만 전송돼요. 사용량만큼 API 요금이 나가요.</p></div><div class="acts"><button data-act="close">취소</button><button class="pri" data-act="keysave">저장</button></div>`},
+ upload(){return `<h3>이 기기의 여행 올리기</h3><p class="note" style="margin:0 0 10px">로그인 전에 만든 여행이 있어요. 계정에 올릴 여행을 고르세요. 예시 여행은 기본으로 빠져 있어요.</p>${(ui.upl||[]).map(t=>`<label class="opt" style="grid-template-columns:28px minmax(0,1fr)"><input type="checkbox" class="upl" value="${t.id}" ${looksDemo(t)?'':'checked'} style="width:22px;min-height:22px;accent-color:var(--pri)"><span><b>${esc(t.trip.name)}</b><br><span class="sub">${esc(md(t.trip.start))} – ${esc(md(t.trip.end))}</span></span></label>`).join('')}<div class="acts"><button data-act="uplskip">나중에</button><button class="pri" data-act="uplgo">올리기</button></div>`},
  scan(){return `<h3>영수증 읽는 중</h3><div class="empty"><span class="spin"></span><p>금액·통화·가게 이름을 찾고 있어요.</p></div>`}
 };
 
@@ -614,12 +621,20 @@ document.addEventListener('click',async ev=>{
   case 'tripgo':S.cur=id;T=S.trips[id];ui.recs=null;ui.mapDay=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(ui.sheet)closeSheet();location.hash='#trip';break;
   case 'tripnew':openSheet('trip',{isNew:true});break;
   case 'settings':openSheet('settings');break;
+  case 'login':{const em=val('li_email');if(!/^\S+@\S+\.\S+$/.test(em)){toast('이메일 주소를 확인해주세요');return}el.disabled=true;const{error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});el.disabled=false;if(error){toast(error.status===429?'잠시 뒤 다시 시도하세요':'메일을 보내지 못했어요');return}otpSent=em;openSheet('settings');break}
+  case 'otp':{const code=val('li_code').replace(/\s/g,'');if(code.length<6){toast('메일로 받은 코드를 넣어주세요');return}el.disabled=true;const{error}=await sb.auth.verifyOtp({email:otpSent,token:code,type:'email'});el.disabled=false;if(error){toast('코드가 맞지 않거나 만료됐어요');return}otpSent='';toast('로그인했어요');break}
+  case 'otpreset':otpSent='';openSheet('settings');break;
+  case 'google':await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});break;
+  case 'logout':await sb.auth.signOut();toast('로그아웃했어요');openSheet('settings');break;
+  case 'invite':{const link=`${location.origin}${location.pathname}?join=${T.invite}`;try{if(navigator.share){await navigator.share({title:T.trip.name,text:`VOYA ${T.trip.name}`,url:link})}else{await navigator.clipboard.writeText(link);toast('초대 링크를 복사했어요')}}catch(e){try{await navigator.clipboard.writeText(link);toast('초대 링크를 복사했어요')}catch(e2){}}break}
+  case 'uplgo':{const pick=[...document.querySelectorAll('.upl:checked')].map(x=>x.value);(ui.upl||[]).forEach(t=>t.uploadAsked=true);closeSheet();setSync('저장 중');try{for(const id of pick){const t=S.trips[id];if(t){t.isDemo=false;await pushTrip(t)}}saveLocal();setSync('동기화됨',true);if(pick.length)toast('계정에 올렸어요')}catch(e){console.error(e);setSync('동기화 실패')}break}
+  case 'uplskip':(ui.upl||[]).forEach(t=>t.uploadAsked=true);saveLocal();closeSheet();break;
   case 'citytoggle':{const p=$('#citypick');p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')$('#cityq').focus();break}
   case 'citypick':{const c=CITY[el.dataset.c];ui.draft={cityId:c.id,city:c.ko,country:c.cko};$('#citybtn').innerHTML=cityBtn();$('#citypick').style.display='none';break}
   case 'citycustom':{const q=val('cityq');ui.draft={cityId:'',city:q,country:''};$('#citybtn').innerHTML=cityBtn();$('#citypick').style.display='none';break}
   case 'curadd':{const p=$('#curpick');p.style.display='block';$('#clist').innerHTML=curRows('');$('#cq').focus();break}
-  case 'curpick':{S.myCurs=[...myCurs(),el.dataset.c];save();openSheet('settings');if(!rateOf(el.dataset.c))fetchFX(true);break}
-  case 'curdel':S.myCurs=myCurs().filter(c=>c!==el.dataset.c);save();openSheet('settings');break;
+  case 'curpick':{S.myCurs=[...myCurs(),el.dataset.c];save();profilePush();openSheet('settings');if(!rateOf(el.dataset.c))fetchFX(true);break}
+  case 'curdel':S.myCurs=myCurs().filter(c=>c!==el.dataset.c);save();profilePush();openSheet('settings');break;
   case 'coverpick':$('#cover').click();break;
   case 'coverreset':delete T.cover;save();closeSheet();break;
   case 'tripcreate':{const d=ui.draft||{};if(!d.cityId&&!d.city){toast('도시를 골라주세요');$('#citypick').style.display='block';return}const ms=[...new Set(val('t_mem').split(',').map(s=>s.trim()).filter(Boolean))];if(!ms.length){toast('동행자를 한 명 이상 넣어주세요');return}if(val('t_end')<val('t_start')){toast('종료일이 시작일보다 빨라요');return}
@@ -628,7 +643,7 @@ document.addEventListener('click',async ev=>{
   case 'tripsave':{const ms=[...new Set(val('t_mem').split(',').map(s=>s.trim()).filter(Boolean))];if(!ms.length){toast('동행자를 한 명 이상 넣어주세요');return}
     if(val('t_end')<val('t_start')){toast('종료일이 시작일보다 빨라요');return}
     const d=ui.draft||{};const c=CITY[d.cityId];if(d.cityId!==T.trip.cityId||d.city!==T.trip.city)delete T.trip.photo;Object.assign(T.trip,{cityId:d.cityId,city:d.city,country:d.country,name:val('t_name')||(LANG==='en'?`${c?c.en:d.city||''} trip`:`${c?c.ko:d.city||''} 여행`),start:val('t_start'),end:val('t_end'),members:ms});T.budget=num(val('t_bud'))||0;T.fee=num(val('t_fee'))||0;save();closeSheet();if(!rateOf(tripCur()||'KRW'))fetchFX(true);break}
-  case 'tripdel':delete S.trips[id];S.cur=Object.keys(S.trips)[0];T=S.trips[S.cur]||null;save();closeSheet();location.hash='#trips';break;
+  case 'tripdel':{const tt=S.trips[id];if(sb&&user&&tt&&tt.remote){const mine=tt.owner===user.id;(mine?sb.from('trips').delete().eq('id',id):sb.from('trip_users').delete().eq('trip_id',id).eq('user_id',user.id)).then(({error})=>{if(error)toast('서버에서 지우지 못했어요')})}delete synced[id];}delete S.trips[id];S.cur=Object.keys(S.trips)[0];T=S.trips[S.cur]||null;save();closeSheet();location.hash='#trips';break;
   case 'fnew':openSheet('flight');break;
   case 'fedit':openSheet('flight',T.flights.find(x=>x.id===id));break;
   case 'fsave':{const f={id:id||uid(),no:val('f_no').toUpperCase().replace(/\s/g,''),date:val('f_date'),from:val('f_from').toUpperCase(),to:val('f_to').toUpperCase(),dep:val('f_dep'),arr:val('f_arr'),depT:val('f_depT'),arrT:val('f_arrT'),pnr:val('f_pnr')};if(!f.no||!f.date){toast('편명과 날짜는 꼭 넣어주세요');return}one(T.flights,f);save();closeSheet();break}
@@ -681,7 +696,7 @@ JSON 배열만 출력: [{"name":"한국어 이름 (현지 이름)","kind":"관�
   case 'copytx':try{await navigator.clipboard.writeText(ui._txt);toast('복사했어요')}catch(e){toast('복사가 막혔어요')}break;
   case 'copyjson':try{await navigator.clipboard.writeText(JSON.stringify(S));toast('백업을 복사했어요')}catch(e){toast('복사가 막혔어요')}break;
   case 'import':try{const n=JSON.parse(val('imp'));if(n.trips){Object.values(n.trips).forEach(norm);S=n}else if(n.trip){const t=norm(n);S.trips[t.id]=t;S.cur=t.id}else throw 0;T=S.trips[S.cur];save();closeSheet();toast('복원했어요')}catch(e){toast('백업 형식이 아니에요')}break;
-  case 'loaddemo':{const t=norm(demo());t.demo=false;S.trips[t.id]=t;S.cur=t.id;T=t;save();closeSheet();break}
+  case 'loaddemo':{const t=norm(demo());t.demo=false;t.isDemo=true;S.trips[t.id]=t;S.cur=t.id;T=t;save();closeSheet();break}
   }
 });
 function sumCheck(){const o=$('#e_sum');if(!o)return;if($('#e_split').dataset.mode!=='amt'){o.textContent='';return}const amt=num(val('e_amt'))||0;let s=0;document.querySelectorAll('.e_sp:checked').forEach(c=>{s+=num(document.querySelector(`.e_am[data-m="${CSS.escape(c.value)}"]`).value)||0});const r=amt-s;o.innerHTML=Math.abs(r)<.01?'<span style="color:var(--ok)">분담 합계가 맞아요</span>':`남은 금액 <b>${(+r.toFixed(2)).toLocaleString()}</b>`}
@@ -704,6 +719,61 @@ document.addEventListener('pointerup',endDrag);document.addEventListener('pointe
 window.addEventListener('hashchange',()=>{if(ui.sheet)closeSheet();else render()});
 setSync('이 기기',true);
 
+/* ---------- account & server sync (Supabase) ---------- */
+const SB_URL='https://qjlvhotssnttohjmrqme.supabase.co',SB_KEY='sb_publishable_8EP455ZDEl4nkqSHNTqvjQ_Jg5eyBzQ',SB_GOOGLE=false;
+let sb=null,user=null,synced={},pushT=null,otpSent='';
+const nn=v=>v===''||v==null?null:v;
+const MAP={
+ flights:{l:'flights',to:(f,tid)=>({id:f.id,trip_id:tid,no:f.no||'',date:nn(f.date),from:f.from||'',to:f.to||'',dep:f.dep||'',arr:f.arr||'',dep_t:f.depT||'',arr_t:f.arrT||'',pnr:f.pnr||''}),from:r=>({id:r.id,no:r.no||'',date:r.date||'',from:r.from||'',to:r.to||'',dep:r.dep||'',arr:r.arr||'',depT:r.dep_t||'',arrT:r.arr_t||'',pnr:r.pnr||''})},
+ stays:{l:'hotels',to:(h,tid)=>({id:h.id,trip_id:tid,name:h.name||'',addr:h.addr||'',check_in:nn(h.in),check_out:nn(h.out),in_t:h.inT||'',out_t:h.outT||'',lat:nn(h.lat),lng:nn(h.lng)}),from:r=>({id:r.id,name:r.name||'',addr:r.addr||'',in:r.check_in||'',out:r.check_out||'',inT:r.in_t||'',outT:r.out_t||'',lat:r.lat??'',lng:r.lng??''})},
+ places:{l:'places',to:(p,tid)=>({id:p.id,trip_id:tid,day:nn(p.day),name:p.name||'',kind:p.kind||'관광',lat:nn(p.lat),lng:nn(p.lng),ord:p.ord||0,time:p.time||'',memo:p.memo||''}),from:r=>({id:r.id,day:r.day||'',name:r.name||'',kind:r.kind||'관광',lat:r.lat??'',lng:r.lng??'',ord:r.ord||0,time:r.time||'',memo:r.memo||'',stay:60})},
+ expenses:{l:'expenses',to:(e,tid)=>({id:e.id,trip_id:tid,date:nn(e.date),cat:e.cat||'',title:e.title||'',amt:+e.amt||0,cur:e.cur||'KRW',rate:+e.rate||0,payer:e.payer||'',split:e.split||[],amounts:e.amounts||null,pay:e.pay||'card'}),from:r=>{const e={id:r.id,date:r.date||'',cat:r.cat||'',title:r.title||'',amt:+r.amt||0,cur:r.cur||'KRW',rate:+r.rate||0,payer:r.payer||'',split:r.split||[],pay:r.pay||'card'};if(r.amounts)e.amounts=r.amounts;return e}}};
+const TBS=Object.keys(MAP);
+const tripRow=t=>({id:t.id,name:t.trip.name||'',city_id:t.trip.cityId||null,city:t.trip.city||'',country:t.trip.country||'',start_date:t.trip.start,end_date:t.trip.end,members:t.trip.members||[],budget:+t.budget||0,fee:+t.fee||0,rates:t.rates||{},rates_date:t.ratesDate||'',photo:t.trip.photo||null,cover:t.cover||null,settled:t.settled||{},curs:t.curs||[]});
+function fromTripRow(r,t){t=t||{id:r.id,flights:[],hotels:[],places:[],expenses:[]};t.trip={...(t.trip||{}),name:r.name||'',cityId:r.city_id||'',city:r.city||'',country:r.country||'',start:r.start_date,end:r.end_date,members:r.members&&r.members.length?r.members:['나']};if(r.photo)t.trip.photo=r.photo;else delete t.trip.photo;
+  t.budget=+r.budget||0;t.fee=+r.fee||0;t.rates={...SEED_RATES,...(r.rates||{})};t.ratesDate=r.rates_date||'';if(r.cover)t.cover=r.cover;else delete t.cover;t.settled=r.settled||{};t.curs=r.curs||[];t.invite=r.invite_code;t.owner=r.owner;t.remote=true;t.demo=false;return norm(t)}
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const looksDemo=t=>t.isDemo||(t.trip.name==='오사카 겨울 여행'&&(t.trip.members||[]).join()==='루퍼트,민지,준호,서연');
+async function pushTrip(t){if(!sb||!user||!t||(t.isDemo&&!t.remote))return;const s=synced[t.id]||(synced[t.id]={trip:'',flights:{},stays:{},places:{},expenses:{}});
+  const tr=tripRow(t),js=JSON.stringify(tr),first=!s.trip&&!t.remote;
+  if(js!==s.trip){const{error}=await sb.from('trips').upsert(tr);if(error)throw error;s.trip=js;t.remote=true}
+  for(const tb of TBS){const cur={},up=[];for(const x of t[MAP[tb].l]||[]){const r=MAP[tb].to(x,t.id);const j=JSON.stringify(r);cur[r.id]=j;if(s[tb][r.id]!==j)up.push(r)}
+    if(up.length){const{error}=await sb.from(tb).upsert(up);if(error)throw error}
+    const del=Object.keys(s[tb]).filter(id=>!(id in cur));if(del.length){const{error}=await sb.from(tb).delete().in('id',del);if(error)throw error}
+    s[tb]=cur}
+  if(first||!t.invite){const{data}=await sb.from('trips').select('invite_code,owner').eq('id',t.id).maybeSingle();if(data){t.invite=data.invite_code;t.owner=data.owner;saveLocal()}}}
+function queuePush(){if(!sb||!user)return;clearTimeout(pushT);setSync('저장 중');const t=T;pushT=setTimeout(()=>pushTrip(t).then(()=>setSync('동기화됨',true)).catch(e=>{console.error(e);setSync('동기화 실패')}),600)}
+async function pullAll(){const{data:trips,error}=await sb.from('trips').select('*');if(error)throw error;const ids=trips.map(r=>r.id);const items={};
+  for(const tb of TBS){if(!ids.length){items[tb]=[];continue}const{data,error:e}=await sb.from(tb).select('*').in('trip_id',ids);if(e)throw e;items[tb]=data}
+  const next={};for(const r of trips){const t=fromTripRow(r,null);const s={trip:JSON.stringify(tripRow(t)),flights:{},stays:{},places:{},expenses:{}};
+    for(const tb of TBS){const arr=items[tb].filter(x=>x.trip_id===r.id);t[MAP[tb].l]=arr.map(MAP[tb].from);for(const x of arr)s[tb][x.id]=JSON.stringify(MAP[tb].to(MAP[tb].from(x),r.id))}
+    synced[r.id]=s;next[r.id]=norm(t)}
+  const localOnly=Object.values(S.trips).filter(t=>!ids.includes(t.id)&&!t.remote);
+  for(const t of localOnly)next[t.id]=t;
+  S.trips=next;if(!S.trips[S.cur])S.cur=Object.keys(S.trips)[0];T=S.trips[S.cur]||null;saveLocal();if(!ui.sheet)render();
+  const cands=localOnly.filter(t=>!t.uploadAsked);if(cands.length){ui.upl=cands;openSheet('upload')}}
+function applyChange(p){const tb=p.table,nw=p.new||{},old=p.old||{};
+  if(tb==='trip_users'){if(p.eventType==='INSERT'&&nw.user_id===user.id&&!S.trips[nw.trip_id])pullAll().catch(()=>{});return}
+  if(tb==='trips'){const id=nw.id||old.id;if(p.eventType==='DELETE'){if(S.trips[id]&&S.trips[id].remote){delete S.trips[id];delete synced[id];if(S.cur===id){S.cur=Object.keys(S.trips)[0];T=S.trips[S.cur]||null;location.hash='#trips'}}}
+    else{const t=fromTripRow(nw,S.trips[id]);S.trips[id]=t;if(S.cur===id)T=t;(synced[id]=synced[id]||{trip:'',flights:{},stays:{},places:{},expenses:{}}).trip=JSON.stringify(tripRow(t))}}
+  else if(MAP[tb]){const id=nw.id||old.id;let tid=nw.trip_id||old.trip_id;if(!tid)for(const k in synced)if(synced[k][tb]&&id in synced[k][tb]){tid=k;break}const t=S.trips[tid];if(!t)return;const L=t[MAP[tb].l]=t[MAP[tb].l]||[];const i=L.findIndex(x=>x.id===id);const s=synced[tid]||(synced[tid]={trip:'',flights:{},stays:{},places:{},expenses:{}});
+    if(p.eventType==='DELETE'){if(i>=0)L.splice(i,1);delete s[tb][id]}else{const x=MAP[tb].from(nw);if(i>=0)L[i]=x;else L.push(x);s[tb][id]=JSON.stringify(MAP[tb].to(x,tid))}}
+  else return;
+  saveLocal();if(!ui.sheet)render()}
+function subscribe(){sb.channel('voya-'+user.id).on('postgres_changes',{event:'*',schema:'public'},p=>{try{applyChange(p)}catch(e){console.error(e)}}).subscribe()}
+async function maybeJoin(){let code=null;try{code=localStorage.getItem('voya-join')}catch(e){}if(!code)return;
+  if(!user){toast('로그인하면 초대받은 여행에 들어가요');openSheet('settings');return}
+  try{const{data:tid,error}=await sb.rpc('join_trip',{code});if(error)throw error;localStorage.removeItem('voya-join');await pullAll();if(S.trips[tid]){S.cur=tid;T=S.trips[tid];saveLocal();location.hash='#trip';render()}toast('여행에 참여했어요')}catch(e){localStorage.removeItem('voya-join');toast('초대 링크가 올바르지 않아요')}}
+async function afterLogin(){setSync('불러오는 중');try{await pullAll();subscribe();
+    const{data}=await sb.from('profiles').select('my_curs').eq('id',user.id).maybeSingle();if(data&&data.my_curs&&data.my_curs.length)S.myCurs=data.my_curs;else if(myCurs().length)await sb.from('profiles').upsert({id:user.id,my_curs:myCurs()});
+    setSync('동기화됨',true);await maybeJoin();if(ui.sheet&&ui.sheet.kind==='settings')openSheet('settings')}catch(e){console.error(e);setSync('동기화 실패')}}
+async function initSB(){if(!SB_URL.startsWith('https')||!window.supabase)return;
+  sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce'}});
+  const{data:{session}}=await sb.auth.getSession();user=session&&session.user||null;
+  sb.auth.onAuthStateChange((ev,ses)=>{const was=user&&user.id;user=ses&&ses.user||null;if(user&&user.id!==was)afterLogin();if(!user&&was){setSync('이 기기',true);if(ui.sheet&&ui.sheet.kind==='settings')openSheet('settings')}});
+  if(user)afterLogin();else{setSync('이 기기',true);maybeJoin()}}
+const profilePush=()=>{if(sb&&user)sb.from('profiles').upsert({id:user.id,my_curs:myCurs()}).then(()=>{})};
+
 async function fetchFX(force){const today=ymd(new Date());if(!force&&S.fxDate===today)return;
   try{const r=await fetch('https://open.er-api.com/v6/latest/KRW');if(!r.ok)throw 0;const j=await r.json();if(j.result!=='success')throw 0;
     const rates={KRW:1};ALLC.forEach(c=>{if(c!=='KRW'&&j.rates[c])rates[c]=+(1/j.rates[c]).toPrecision(6)});
@@ -711,7 +781,8 @@ async function fetchFX(force){const today=ymd(new Date());if(!force&&S.fxDate===
     S.fxDate=today;S.fxSrc=`ExchangeRate-API 오픈 환율 · ${(j.time_last_update_utc||'').slice(5,16)} 기준`;save();if(!ui.sheet)render();if(force)toast('환율을 갱신했어요')}
   catch(e){try{const r=await fetch('https://api.frankfurter.app/latest?from=KRW');const j=await r.json();const rates={KRW:1};ALLC.forEach(c=>{if(c!=='KRW'&&j.rates[c])rates[c]=+(1/j.rates[c]).toPrecision(6)});
     Object.values(S.trips).forEach(t=>{t.rates={...t.rates,...rates};t.ratesDate=today});S.fxDate=today;S.fxSrc=`ECB 기준 환율(Frankfurter) · ${j.date}`;save();if(!ui.sheet)render();if(force)toast('환율을 갱신했어요')}catch(e2){if(force)toast('환율을 받지 못했어요 (오프라인?)')}}}
-sample=getKey()?true:null;imgOK=!!sample;render();trNode(document.body);fetchFX(false);
+try{const jq=new URLSearchParams(location.search).get('join');if(jq){localStorage.setItem('voya-join',jq);history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
+sample=getKey()?true:null;imgOK=!!sample;render();trNode(document.body);fetchFX(false);initSB().catch(e=>console.error(e));
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window._rl){window._rl=1;location.reload()}had=true})}
 }
 </script>
