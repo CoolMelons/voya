@@ -186,6 +186,15 @@ nav.tabs a.on svg{color:var(--pri)}
 .leaflet-container{font:inherit}.leaflet-control-attribution{font-size:10px}
 .dk{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
 .lfit{position:absolute;right:12px;top:12px;z-index:500;box-shadow:var(--sh)}
+body.athome nav.tabs,body.athome .fab{display:none}
+body.athome{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.brand{font:700 22px/1 "Space Grotesk",sans-serif;letter-spacing:.04em}
+.switch svg{color:var(--ink)}
+.tcard{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;width:100%;min-height:180px;padding:16px 18px;margin:10px 0;border-radius:24px;color:#fff;text-align:start;background:linear-gradient(140deg,#1e3bff,#4b2cf0 60%,#7a2ee6);background-size:cover;background-position:center;box-shadow:0 10px 24px rgb(20 30 90/.18);white-space:normal}
+.tcard .dd{font:700 13px/1 "Space Grotesk","Noto Sans KR",sans-serif;background:rgb(0 0 0/.28);backdrop-filter:blur(6px);padding:7px 10px;border-radius:99px}
+.tc-b{display:grid;gap:2px}.tc-city{font:900 30px/1.1 "Noto Sans KR",sans-serif;letter-spacing:-.02em}.tc-sub{font-size:14px;opacity:.9;font-weight:400}
+.newcard{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;width:100%;min-height:84px;margin:14px 0;padding:14px 16px;border-radius:22px;background:var(--surf);box-shadow:var(--sh);text-align:start;white-space:normal;justify-content:stretch}
+.newcard .hic{width:52px;height:52px;font-size:26px;background:var(--pri);color:var(--on)}
 button.gear{min-height:44px;width:44px;padding:0;background:transparent;color:var(--ink);border-radius:12px}
 .hero.ph{background-size:cover;background-position:center}
 .hero.ph .arc{display:none}
@@ -214,7 +223,7 @@ button.gear{min-height:44px;width:44px;padding:0;background:transparent;color:va
 <main id="view"><p class="sub">여행을 불러오는 중이에요.</p></main>
 <button class="fab" data-act="fab" aria-label="추가">+</button>
 <nav class="tabs" id="tabs">
-<a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>여행</a>
+<a href="#trip" data-t="trip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>여행</a>
 <a href="#plan" data-t="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10M11 5h9M11 12h9M11 19h9"/><circle cx="6" cy="12" r="2"/></svg>일정</a>
 <a href="#map" data-t="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>지도</a>
 <a href="#wallet" data-t="wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M7 3h10"/><circle cx="16.5" cy="15" r="1.2" fill="currentColor"/></svg>경비</a>
@@ -266,7 +275,7 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearT
 const EN={'여행':'Trip','일정':'Plan','지도':'Map','경비':'Expenses','지출':'Spending','정산':'Settle-up','통계':'Stats','항공권':'Flights','숙소':'Stays','+ 추가':'+ Add','변경 확인':'Check changes','수정':'Edit','출발':'Depart','도착':'Arrive','터미널':'Terminal','총 지출':'Total spent','1인당':'Per person','여행 설정':'Trip settings','다녀온 여행':'Past trip','일정 ':'Places',
 "'변경 확인'은 AI가 아는 정기 스케줄과 비교해요. 실시간 지연·게이트 정보가 아니에요.":"'Check changes' compares against the regular schedule the AI knows. It is not live delay or gate data.",
 '편명과 날짜만 넣으면 AI가 공항·시간·터미널을 채워요.':'Enter a flight number and date; AI fills in airports, times and terminals.','항공권 등록':'Add flight','숙소를 등록하면 매일 출발·도착점이 돼요.':'Add a stay and it becomes each day’s start and end point.','위치를 넣어야 동선에 들어가요':'Add a location to include it in routes',
-'예시 여행이에요. 위쪽 여행 이름을 눌러 새 여행을 만들거나 AI 설정을 할 수 있어요.':'This is a sample trip. Tap the trip name at the top to create a new trip or set up AI.',
+'예시 여행이에요. 왼쪽 위 화살표로 내 여행 목록에 갈 수 있어요.':'This is a sample trip. Use the back arrow at the top left to see all your trips.',
 '관광지·맛집 추천':'Sights & food picks','AI 추천':'AI picks','찾는 중':'Searching','닫기':'Close','담기':'Add','+ 장소':'+ Place','동선 정렬':'Optimise route','숙소 출발':'Leave hotel','숙소 도착':'Back to hotel','입국·이동 시작':'Arrive & set off','좌표 없음':'No location','이동':'Transfer',
 '점 6개 손잡이를 끌어 순서를 바꿀 수 있어요. 동선 정렬은 출발·도착점을 고정하고 총 이동거리를 최소화하며, 고정 시간은 고려하지 않아요.':'Drag the six-dot handle to reorder. Optimise route keeps the start and end fixed and minimises total distance; it ignores fixed times.',
 'AI 추천이에요. 영업 여부와 위치는 가기 전에 확인하세요.':'AI suggestions. Check opening hours and locations before you go.',
@@ -290,9 +299,9 @@ const EN={'여행':'Trip','일정':'Plan','지도':'Map','경비':'Expenses','�
 '이 기기':'This device','동기화됨':'Synced','반영':'Apply','무시':'Dismiss','등록 정보와 정기 스케줄이 같아요.':'Matches the regular schedule.',
 '저장했어요':'Saved','복사했어요':'Copied','백업을 복사했어요':'Backup copied','복사가 막혔어요':'Copy was blocked','복원했어요':'Restored','백업 형식이 아니에요':'Not a valid backup','반영했어요':'Applied','환율을 갱신했어요':'Rates updated','환율을 받지 못했어요 (오프라인?)':'Couldn’t fetch rates (offline?)','AI를 켰어요':'AI on','AI를 껐어요':'AI off',
 '금액을 확인해주세요':'Check the amount','나눌 사람을 한 명 이상 고르세요':'Pick at least one person','편명과 날짜는 꼭 넣어주세요':'Flight number and date are required','체크아웃이 체크인보다 늦어야 해요':'Check-out must be after check-in','좌표를 읽지 못했어요':'Couldn’t read coordinates','장소 이름을 넣어주세요':'Enter a place name','이름을 먼저 넣어주세요':'Enter a name first','편명을 먼저 넣어주세요':'Enter the flight number first','여행 날짜를 먼저 정하세요':'Set the trip dates first','동행자를 한 명 이상 넣어주세요':'Add at least one traveller','종료일이 시작일보다 빨라요':'End date is before start date','좌표가 있는 장소가 2곳 이상이어야 해요':'Need at least 2 places with locations',
-'설정에서 Anthropic API 키를 넣으면 AI를 쓸 수 있어요':'Add an Anthropic API key in settings to use AI','API 키가 올바르지 않아요':'Invalid API key','요청이 많아요. 잠시 뒤 다시 시도하세요':'Too many requests. Try again shortly','AI 사용 권한이 없어요':'AI not permitted','AI 응답을 읽지 못했어요':'Couldn’t read the AI response','AI 추정 위치예요. 확인 후 저장하세요':'AI-estimated location. Check before saving','위치를 확신하지 못했어요. 구글 지도 링크를 붙여넣어 주세요':'Location uncertain. Paste a Google Maps link instead','영수증에서 읽었어요. 확인 후 저장하세요':'Read from receipt. Check, then save','조회 중…':'Looking up…','방문 순서 지도':'Route map','끌어서 순서 바꾸기':'Drag to reorder','송금 완료':'Mark as paid','추가':'Add','시간 (선택)':'Time (optional)','체크인 시간 (선택)':'Check-in time (optional)','체크아웃 시간 (선택)':'Check-out time (optional)','시간은 직접 넣은 것만 보여요 · 이동시간은 직선거리 기반 추정':'Only times you enter are shown · travel times estimated from straight-line distance'};
+'설정에서 Anthropic API 키를 넣으면 AI를 쓸 수 있어요':'Add an Anthropic API key in settings to use AI','API 키가 올바르지 않아요':'Invalid API key','요청이 많아요. 잠시 뒤 다시 시도하세요':'Too many requests. Try again shortly','AI 사용 권한이 없어요':'AI not permitted','AI 응답을 읽지 못했어요':'Couldn’t read the AI response','AI 추정 위치예요. 확인 후 저장하세요':'AI-estimated location. Check before saving','위치를 확신하지 못했어요. 구글 지도 링크를 붙여넣어 주세요':'Location uncertain. Paste a Google Maps link instead','영수증에서 읽었어요. 확인 후 저장하세요':'Read from receipt. Check, then save','조회 중…':'Looking up…','방문 순서 지도':'Route map','끌어서 순서 바꾸기':'Drag to reorder','송금 완료':'Mark as paid','추가':'Add','내 여행':'My trips','여행 중':'Travelling now','다가오는 여행':'Upcoming','지난 여행':'Past trips','새 여행 만들기':'Plan a new trip','도시와 날짜만 고르면 돼요':'Just pick a city and dates','아직 여행이 없어요.':'No trips yet.','시간 (선택)':'Time (optional)','체크인 시간 (선택)':'Check-in time (optional)','체크아웃 시간 (선택)':'Check-out time (optional)','시간은 직접 넣은 것만 보여요 · 이동시간은 직선거리 기반 추정':'Only times you enter are shown · travel times estimated from straight-line distance'};
 const RX=[[/^도보 (\d+)분$/,'Walk $1 min'],[/^대중교통 (\d+)분$/,'Transit $1 min'],[/^택시 (\d+)분$/,'Taxi $1 min'],[/^(\S+) 도착$/,'$1 arrives'],[/^(\S+) 출발 · 2시간 전 공항 도착$/,'$1 departs · be at the airport 2 h before'],
-[/^(\d+)박$/,'$1 nights'],[/^(.*)(\d+)박 (\d+)일$/,'$1$2 nights · $3 days'],[/^여행 (\d+)일차$/,'Day $1 of trip'],[/^(\d+)곳$/,'$1 places'],[/^(\d+)곳 · ([\d.]+)km$/,'$1 places · $2 km'],
+[/^(\d+)박$/,'$1 nights'],[/^(.+) · (\d+)박 (\d+)일 · (\d+)명$/,(m,a,b,c,d)=>`${a} · ${b} night${b==1?'':'s'} · ${c} day${c==1?'':'s'} · ${d} ${d==1?'person':'people'}`],[/^(.*)(\d+)박 (\d+)일$/,'$1$2 nights · $3 days'],[/^여행 (\d+)일차$/,'Day $1 of trip'],[/^(\d+)곳$/,'$1 places'],[/^(\d+)곳 · ([\d.]+)km$/,'$1 places · $2 km'],
 [/^하루 시작 (\S+) · 이동시간은 직선거리 기반 추정$/,'Day starts $1 · travel times estimated from straight-line distance'],
 [/^(\d+)일 기준 관광지 (\d+) \+ 맛집 (\d+), 숙소 근처 우선$/,'$2 sights + $3 food spots for $1 days, near your stay first'],[/^추천 (\d+)곳$/,'$1 picks'],
 [/^(도보|대중교통|철도·차량) 약 (\d+)분$/,(m,a,b)=>({'도보':'Walk','대중교통':'Transit','철도·차량':'Rail/car'}[a])+` ~${b} min`],[/^(\d+)분$/,'$1 min'],
@@ -356,7 +365,7 @@ if(!S||!S.trips){let old=null;try{old=JSON.parse(localStorage.getItem('voya-trip
 Object.values(S.trips).forEach(norm);if(!S.trips[S.cur])S.cur=Object.keys(S.trips)[0];
 let T=S.trips[S.cur];
 let db=null,docRef=null,sample=null,saveT=null,lastPush=0,imgOK=false;
-const ui={tab:'home',mapDay:null,recs:null,recBusy:false,mode:'today',wv:'spend',fchk:{},fres:{},sheet:null};
+const ui={tab:'trips',mapDay:null,recs:null,recBusy:false,mode:'today',wv:'spend',fchk:{},fres:{},sheet:null};
 const setSync=(s,ok)=>{const e=$('#sync');e.classList.toggle('ok',!!ok);e.lastChild.textContent=s};
 
 function save(){S.ts=Date.now();T.demo=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
@@ -428,13 +437,15 @@ const aiGeo=q=>ask(`"${q}" ${T.trip.city?'('+T.trip.country+' '+T.trip.city+')':
 
 /* ---------- views ---------- */
 function render(){
-  const t=(location.hash||'#home').slice(1);ui.tab=['home','plan','map','wallet'].includes(t)?t:'home';
+  let t=(location.hash||'#trips').slice(1);if(t==='home')t='trip';ui.tab=['trips','trip','plan','map','wallet'].includes(t)?t:'trips';if(ui.tab!=='trips'&&!T)ui.tab='trips';
+  document.body.classList.toggle('athome',ui.tab==='trips');
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===ui.tab));
-  $('#tname').innerHTML=`<span style="overflow:hidden;text-overflow:ellipsis">${esc(T.trip.name)}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>`;
-  $('#view').innerHTML=({home:vHome,plan:vPlan,map:vMap,wallet:vWallet})[ui.tab]();
+  $('#tname').dataset.act=ui.tab==='trips'?'':'gohome';
+  $('#tname').innerHTML=ui.tab==='trips'?'<span class="brand">VOYA</span>':`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg><span style="overflow:hidden;text-overflow:ellipsis">${esc(T.trip.name)}</span>`;
+  $('#view').innerHTML=({trips:vTrips,trip:vHome,plan:vPlan,map:vMap,wallet:vWallet})[ui.tab]();
   if(ui.tab==='map')drawMap();
 }
-const demoNote=()=>T.demo?`<p class="note">예시 여행이에요. 위쪽 여행 이름을 눌러 새 여행을 만들거나 AI 설정을 할 수 있어요.</p>`:'';
+const demoNote=()=>T.demo?`<p class="note">예시 여행이에요. 왼쪽 위 화살표로 내 여행 목록에 갈 수 있어요.</p>`:'';
 function dday(){const td=ymd(new Date());if(td<T.trip.start){const n=Math.round((pd(T.trip.start)-pd(td))/864e5);return `D-${n}`}if(td<=T.trip.end)return `여행 ${days().indexOf(td)+1}일차`;return '다녀온 여행'}
 function pass(f){const A=AP[f.from]||[],B=AP[f.to]||[];const c=ui.fchk[f.id];
   return `<div class="pass"><div class="t"><span class="no">${esc(f.no)}</span><span class="sub">${esc(md(f.date))}${f.pnr?' · '+esc(f.pnr):''}</span><span class="grow"></span><button class="sm soft" data-act="fchk" data-id="${f.id}">${c==='busy'?'<span class="spin"></span>':'변경 확인'}</button><button class="sm ghost" data-act="fedit" data-id="${f.id}">수정</button></div>
@@ -447,8 +458,17 @@ async function loadPhoto(t){if(t.cover||(t.trip.photo&&t.trip.photo.key===(t.tri
   const tries=c?[['en',c.lm],['en',c.en]]:[['ko',t.trip.city],['en',t.trip.city]];
   for(const[l,title]of tries){if(!title)continue;try{const r=await fetch(`https://${l}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g,'_'))}`);if(!r.ok)continue;const j=await r.json();const src=(j.thumbnail&&j.thumbnail.source)||(j.originalimage&&j.originalimage.source);if(!src||j.type==='disambiguation')continue;
     const big=src.replace(/\/(\d+)px-/,'/1280px-');const ok=await new Promise(res=>{const im=new Image();im.onload=()=>res(big);im.onerror=()=>res(src);im.src=big});
-    t.trip.photo={url:ok,page:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page||'',key};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(t===T&&ui.tab==='home'&&!ui.sheet)render();break}catch(e){}}
+    t.trip.photo={url:ok,page:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page||'',key};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if((ui.tab==='trips'||(t===T&&ui.tab==='trip'))&&!ui.sheet)render();break}catch(e){}}
   photoBusy[t.id]=0}
+function tState(t){const td=ymd(new Date());return td<t.trip.start?'up':td>t.trip.end?'past':'now'}
+function tDday(t){const td=ymd(new Date());if(td<t.trip.start)return `D-${Math.round((pd(t.trip.start)-pd(td))/864e5)}`;if(td<=t.trip.end){let n=0;for(let s=t.trip.start;s<=td;s=addD(s,1))n++;return `여행 ${n}일차`}return '다녀온 여행'}
+function tCard(t){const img=t.cover||(t.trip.photo&&t.trip.photo.url)||'';const n=Math.round((pd(t.trip.end)-pd(t.trip.start))/864e5)+1;setTimeout(()=>loadPhoto(t),0);
+  return `<button class="tcard${img?' ph':''}" data-act="tripgo" data-id="${t.id}" style="${img?`background-image:linear-gradient(180deg,rgb(8 12 40/.05) 30%,rgb(8 12 40/.75) 100%),url('${img}')`:''}"><span class="dd">${esc(tDday(t))}</span><span class="tc-b"><span class="tc-city">${esc(cityLabel(t)||t.trip.name)}</span><span class="tc-sub">${esc(t.trip.name)}</span><span class="tc-sub">${esc(md(t.trip.start))} – ${esc(md(t.trip.end))} · ${Math.max(n-1,0)}박 ${n}일 · ${t.trip.members.length}명</span></span></button>`}
+function vTrips(){const all=Object.values(S.trips);const now=all.filter(t=>tState(t)==='now'),up=all.filter(t=>tState(t)==='up').sort((a,b)=>a.trip.start.localeCompare(b.trip.start)),past=all.filter(t=>tState(t)==='past').sort((a,b)=>b.trip.start.localeCompare(a.trip.start));
+  const sec=(h,arr)=>arr.length?`<h2>${h}</h2>${arr.map(tCard).join('')}`:'';
+  return `<h1>내 여행</h1>${sec('여행 중',now)}${sec('다가오는 여행',up)}
+  <button class="newcard" data-act="tripnew"><span class="hic">+</span><span><b>새 여행 만들기</b><br><span class="sub">도시와 날짜만 고르면 돼요</span></span></button>
+  ${sec('지난 여행',past)}${all.length?'':'<p class="note">아직 여행이 없어요.</p>'}`}
 function vHome(){setTimeout(()=>loadPhoto(T),0);const ds=days(),n=ds.length;const tot=T.expenses.reduce((s,e)=>s+krw(e),0);
   return `${demoNote()}<section class="hero${heroImg()?' ph':''}" style="${heroImg()?`background-image:linear-gradient(180deg,rgb(8 12 40/.15) 0%,rgb(8 12 40/.05) 35%,rgb(8 12 40/.72) 100%),url('${heroImg()}')`:''}"><button class="cam" data-act="coverpick" aria-label="표지 사진 바꾸기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>${!T.cover&&T.trip.photo&&T.trip.photo.page?`<a class="credit" href="${esc(T.trip.photo.page)}" target="_blank" rel="noopener">Photo: Wikipedia</a>`:''}<svg class="arc" viewBox="0 0 200 200" fill="none"><path d="M10 190C40 80 120 30 195 20" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="10" cy="190" r="6" fill="#fff"/><circle cx="195" cy="20" r="6" fill="#fff"/><circle cx="100" cy="100" r="80" stroke="#fff" stroke-opacity=".35"/><circle cx="100" cy="100" r="50" stroke="#fff" stroke-opacity=".25"/></svg>
   <span class="dd">${esc(dday())}</span><div class="city">${esc(cityLabel(T)||T.trip.name)}</div><div class="dates">${esc(ctryLabel(T)?ctryLabel(T)+' · ':'')}${esc(md(T.trip.start))} – ${esc(md(T.trip.end))} · ${Math.max(n-1,0)}박 ${n}일</div>
@@ -590,8 +610,8 @@ document.addEventListener('click',async ev=>{
   switch(a){
   case 'close':closeSheet();break;
   case 'fab':if(ui.tab==='wallet')openSheet('fabx');else if(ui.tab==='plan'||ui.tab==='map'){if(!days().length){toast('여행 날짜를 먼저 정하세요');return}const td=ymd(new Date());openSheet('place',{d:ui.tab==='map'&&ui.mapDay?ui.mapDay:days().includes(td)?td:days()[0]})}else openSheet('fabh');break;
-  case 'trips':openSheet('trips');break;
-  case 'tripgo':S.cur=id;T=S.trips[id];ui.recs=null;ui.mapDay=null;save();closeSheet();break;
+  case 'trips':case 'gohome':location.hash='#trips';break;
+  case 'tripgo':S.cur=id;T=S.trips[id];ui.recs=null;ui.mapDay=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(ui.sheet)closeSheet();location.hash='#trip';break;
   case 'tripnew':openSheet('trip',{isNew:true});break;
   case 'settings':openSheet('settings');break;
   case 'citytoggle':{const p=$('#citypick');p.style.display=p.style.display==='none'?'block':'none';if(p.style.display==='block')$('#cityq').focus();break}
@@ -603,12 +623,12 @@ document.addEventListener('click',async ev=>{
   case 'coverpick':$('#cover').click();break;
   case 'coverreset':delete T.cover;save();closeSheet();break;
   case 'tripcreate':{const d=ui.draft||{};if(!d.cityId&&!d.city){toast('도시를 골라주세요');$('#citypick').style.display='block';return}const ms=[...new Set(val('t_mem').split(',').map(s=>s.trim()).filter(Boolean))];if(!ms.length){toast('동행자를 한 명 이상 넣어주세요');return}if(val('t_end')<val('t_start')){toast('종료일이 시작일보다 빨라요');return}
-    const t=blank();const c=CITY[d.cityId];Object.assign(t.trip,{cityId:d.cityId,city:d.city,country:d.country,start:val('t_start'),end:val('t_end'),members:ms,name:val('t_name')||(LANG==='en'?`${c?c.en:d.city} trip`:`${c?c.ko:d.city} 여행`)});S.trips[t.id]=t;S.cur=t.id;T=t;save();closeSheet();if(!rateOf(tripCur()||'KRW'))fetchFX(true);break}
+    const t=blank();const c=CITY[d.cityId];Object.assign(t.trip,{cityId:d.cityId,city:d.city,country:d.country,start:val('t_start'),end:val('t_end'),members:ms,name:val('t_name')||(LANG==='en'?`${c?c.en:d.city} trip`:`${c?c.ko:d.city} 여행`)});S.trips[t.id]=t;S.cur=t.id;T=t;save();closeSheet();location.hash='#trip';if(!rateOf(tripCur()||'KRW'))fetchFX(true);break}
   case 'tripedit':openSheet('trip',{});break;
   case 'tripsave':{const ms=[...new Set(val('t_mem').split(',').map(s=>s.trim()).filter(Boolean))];if(!ms.length){toast('동행자를 한 명 이상 넣어주세요');return}
     if(val('t_end')<val('t_start')){toast('종료일이 시작일보다 빨라요');return}
     const d=ui.draft||{};const c=CITY[d.cityId];if(d.cityId!==T.trip.cityId||d.city!==T.trip.city)delete T.trip.photo;Object.assign(T.trip,{cityId:d.cityId,city:d.city,country:d.country,name:val('t_name')||(LANG==='en'?`${c?c.en:d.city||''} trip`:`${c?c.ko:d.city||''} 여행`),start:val('t_start'),end:val('t_end'),members:ms});T.budget=num(val('t_bud'))||0;T.fee=num(val('t_fee'))||0;save();closeSheet();if(!rateOf(tripCur()||'KRW'))fetchFX(true);break}
-  case 'tripdel':delete S.trips[id];S.cur=Object.keys(S.trips)[0];T=S.trips[S.cur];save();closeSheet();break;
+  case 'tripdel':delete S.trips[id];S.cur=Object.keys(S.trips)[0];T=S.trips[S.cur]||null;save();closeSheet();location.hash='#trips';break;
   case 'fnew':openSheet('flight');break;
   case 'fedit':openSheet('flight',T.flights.find(x=>x.id===id));break;
   case 'fsave':{const f={id:id||uid(),no:val('f_no').toUpperCase().replace(/\s/g,''),date:val('f_date'),from:val('f_from').toUpperCase(),to:val('f_to').toUpperCase(),dep:val('f_dep'),arr:val('f_arr'),depT:val('f_depT'),arrT:val('f_arrT'),pnr:val('f_pnr')};if(!f.no||!f.date){toast('편명과 날짜는 꼭 넣어주세요');return}one(T.flights,f);save();closeSheet();break}
