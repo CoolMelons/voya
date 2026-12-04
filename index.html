@@ -627,7 +627,7 @@ function render(){
   if(!gateOpen()){document.body.classList.add('locked');$('#view').innerHTML=loginView();const ti=$('#tname');if(ti)ti.innerHTML=BRAND;return}document.body.classList.remove('locked');
   let t=(location.hash||'#trips').slice(1);if(t==='home')t='trip';if(t==='ai'){t='trip';history.replaceState(null,'','#trip');setTimeout(aiOpen,0)}ui.tab=['trips','trip','plan','map','wallet'].includes(t)?t:'trips';if(ui.tab!=='trips'&&!T)ui.tab='trips';
   document.body.classList.toggle('athome',ui.tab==='trips');
-  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===ui.tab||(a.dataset.t==='ai'&&ui.aiOpen)));if(ui.aiOpen)renderAI();
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===ui.tab||(a.dataset.t==='ai'&&!!ui.aiOpen)));if(ui.aiOpen)renderAI();
   $('#tname').dataset.act=ui.tab==='trips'?'':'gohome';
   $('#tname').innerHTML=ui.tab==='trips'?BRAND:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg><span style="overflow:hidden;text-overflow:ellipsis">${esc(T.trip.name)}</span>`;
   $('#view').innerHTML=({trips:vTrips,trip:vHome,plan:vPlan,map:vMap,wallet:vWallet})[ui.tab]();
