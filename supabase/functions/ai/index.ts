@@ -52,19 +52,44 @@ Deno.serve(async (req) => {
   if (n === null || n === undefined) return json(req, 429, { error: "quota", limit: allow.daily_limit });
 
   const model = MODELS.includes(body.model) ? body.model : DEFAULT_MODEL;
-  const tools = body.search ? [{ type: "web_search_20250305", name: "web_search", max_uses: 5 }] : undefined;
+  const run = () => callClaude(key, model, body, admin, user.id);
+
+  // Web-search requests can take a minute or more: answer at once with a job id,
+  // finish in the background, and let the app read the result from ai_jobs.
+  if (body.async) {
+    const { data: job, error: je } = await admin.from("ai_jobs").insert({ user_id: user.id }).select("id").single();
+    if (je || !job) return json(req, 500, { error: "job" });
+    const work = run().then(async (res) => {
+      if (res.ok) await admin.from("ai_jobs").update({ status: "done", result: { content: res.content }, finished_at: new Date().toISOString() }).eq("id", job.id);
+      else await admin.from("ai_jobs").update({ status: "error", error: `${res.status} ${res.detail ?? ""}`.trim(), finished_at: new Date().toISOString() }).eq("id", job.id);
+    }).catch(async (e) => {
+      await admin.from("ai_jobs").update({ status: "error", error: String(e).slice(0, 300), finished_at: new Date().toISOString() }).eq("id", job.id);
+    });
+    // @ts-ignore EdgeRuntime is provided by Supabase
+    EdgeRuntime.waitUntil(work);
+    return json(req, 202, { job: job.id, used: n, limit: allow.daily_limit });
+  }
+
+  const res = await run();
+  if (!res.ok) return json(req, res.status === 429 ? 429 : 502, { error: res.status === 429 ? "rate_limited" : "upstream", status: res.status, detail: res.detail });
+  return json(req, 200, { content: res.content, used: n, limit: allow.daily_limit });
+});
+
+async function callClaude(key: string, model: string, body: any, admin: any, uid: string) {
+  const tools = body.search ? [{ type: "web_search_20250305", name: "web_search", max_uses: 4 }] : undefined;
   const messages: any[] = [{ role: "user", content: body.content }];
-  let out: any = {}, r: Response | null = null;
   const content: any[] = [];
   const usage = { input_tokens: 0, output_tokens: 0 };
+  let out: any = {}, status = 200;
   // A web-search turn can pause (stop_reason "pause_turn"); send it back to let Claude continue.
   for (let i = 0; i < 4; i++) {
-    r = await fetch("https://api.anthropic.com/v1/messages", {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({ model, max_tokens: Math.min(+body.max_tokens || 4000, 8000), messages, ...(tools ? { tools } : {}) }),
     });
     out = await r.json().catch(() => ({}));
+    status = r.status;
     if (!r.ok) break;
     content.push(...(out.content ?? []));
     usage.input_tokens += out.usage?.input_tokens ?? 0;
@@ -72,8 +97,10 @@ Deno.serve(async (req) => {
     if (out.stop_reason !== "pause_turn") break;
     messages.push({ role: "assistant", content: out.content });
   }
-  if (!r!.ok) console.error("anthropic", r!.status, JSON.stringify(out?.error ?? out).slice(0, 500));
-  if (!r!.ok) return json(req, r!.status === 429 ? 429 : 502, { error: r!.status === 429 ? "rate_limited" : "upstream", status: r!.status, detail: out?.error?.message });
-  await admin.rpc("ai_tokens", { uid: user.id, i: usage.input_tokens, o: usage.output_tokens });
-  return json(req, 200, { content: content.filter((c) => c.type === "text").map((c) => ({ type: "text", text: c.text })), usage, used: n, limit: allow.daily_limit });
-});
+  await admin.rpc("ai_tokens", { uid, i: usage.input_tokens, o: usage.output_tokens });
+  if (status >= 400) {
+    console.error("anthropic", status, JSON.stringify(out?.error ?? out).slice(0, 500));
+    return { ok: false, status, detail: out?.error?.message as string | undefined };
+  }
+  return { ok: true, status, content: content.filter((c) => c.type === "text").map((c) => ({ type: "text", text: c.text })) };
+}
