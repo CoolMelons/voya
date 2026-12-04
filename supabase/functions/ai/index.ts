@@ -58,6 +58,7 @@ Deno.serve(async (req) => {
     body: JSON.stringify({ model, max_tokens: Math.min(+body.max_tokens || 4000, 8000), messages: [{ role: "user", content: body.content }] }),
   });
   const out = await r.json().catch(() => ({}));
+  if (!r.ok) console.error("anthropic", r.status, JSON.stringify(out?.error ?? out).slice(0, 500));
   if (!r.ok) return json(req, r.status === 429 ? 429 : 502, { error: r.status === 429 ? "rate_limited" : "upstream", status: r.status, detail: out?.error?.message });
   if (out?.usage) await admin.rpc("ai_tokens", { uid: user.id, i: out.usage.input_tokens ?? 0, o: out.usage.output_tokens ?? 0 });
   return json(req, 200, { content: out.content, usage: out.usage, used: n, limit: allow.daily_limit });
