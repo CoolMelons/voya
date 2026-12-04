@@ -188,7 +188,7 @@ nav.tabs a.on svg{color:var(--pri)}
 .lfit{position:absolute;right:12px;top:12px;z-index:500;box-shadow:var(--sh)}
 body.athome nav.tabs,body.athome .fab{display:none}
 body.athome{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-.login{max-width:380px;margin:12vh auto 0;padding:24px}.login .f{margin-bottom:12px}.lbrand{display:flex;align-items:center;font-size:30px}.lbrand .bmark{width:40px;height:40px;margin-right:10px}.lbrand .brand{font-size:34px}body.locked #tname,body.locked #tabs,body.locked .fab,body.locked #sync,body.locked .gear{display:none}
+.login{max-width:380px;margin:10vh auto 0;padding:24px;position:relative}.lseg{position:absolute;top:16px;right:16px;width:auto}.lseg button{padding:6px 10px;font-size:12px;min-height:0}.login .f{margin-bottom:12px}.lbrand{display:flex;align-items:center;font-size:30px}.lbrand .bmark{width:40px;height:40px;margin-right:10px}.lbrand .brand{font-size:34px}body.locked #tname,body.locked #tabs,body.locked .fab,body.locked #sync,body.locked .gear{display:none}
 .brand{font:700 22px/1 "Space Grotesk",sans-serif;letter-spacing:.02em}.bmark{flex:none;margin-right:6px;vertical-align:-5px}
 .switch svg{color:var(--ink)}
 .tcard{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;width:100%;min-height:180px;padding:16px 18px;margin:10px 0;border-radius:24px;color:#fff;text-align:start;background:linear-gradient(140deg,#1e3bff,#4b2cf0 60%,#7a2ee6);background-size:cover;background-position:center;box-shadow:0 10px 24px rgb(20 30 90/.18);white-space:normal}
@@ -849,7 +849,7 @@ function gateOpen(){if(recovering)return false;if(user)return true;if(!window.su
 function loginView(){if(recovering)return `<div class="card login"><h2>새 비밀번호</h2><p class="sub">앞으로 로그인할 때 쓸 비밀번호를 정해주세요.</p><label class="f">새 비밀번호<input id="np_pw" type="password" autocomplete="new-password" minlength="8"></label><button class="pri wide" data-act="pwset">저장하고 시작</button></div>`;
   if(!authReady&&window.supabase)return '<p class="sub">불러오는 중이에요.</p>';
   if(!window.supabase)return `<div class="card login"><h2>VOYA</h2><p class="sub">서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 열어주세요.</p></div>`;
-  return `<div class="card login"><div class="lbrand">${BRAND}</div><p class="sub" style="margin:4px 0 16px">승인된 계정만 쓸 수 있어요.</p>
+  return `<div class="card login"><div class="seg lseg"><button class="${LANG==='ko'?'on':''}" data-act="lang" data-l="ko">한국어</button><button class="${LANG==='en'?'on':''}" data-act="lang" data-l="en">English</button></div><div class="lbrand">${BRAND}</div><p class="sub" style="margin:4px 0 16px">승인된 계정만 쓸 수 있어요.</p>
   <form id="lform" onsubmit="return false"><label class="f">이메일<input id="li_email" type="email" autocomplete="username" autocapitalize="off" value="${esc(otpSent||'')}"></label><label class="f">비밀번호<input id="li_pw" type="password" autocomplete="current-password"></label>
   <button class="pri wide" type="submit" data-act="login">로그인</button></form>
   <button class="ghost sm" style="margin-top:10px" data-act="pwreset">비밀번호를 잊었어요</button>

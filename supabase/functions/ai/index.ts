@@ -22,7 +22,9 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json(req, 405, { error: "method" });
 
   const url = Deno.env.get("SUPABASE_URL")!;
-  const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+  let svc = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  try { const ks = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"); svc = ks.default ?? Object.values(ks)[0] ?? svc; } catch { /* legacy key only */ }
+  const admin = createClient(url, svc, { auth: { persistSession: false } });
   const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
   const { data: u, error: ue } = await admin.auth.getUser(token);
   if (ue || !u?.user?.email) return json(req, 401, { error: "login" });
