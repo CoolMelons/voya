@@ -792,12 +792,12 @@ const photoBusy={};
 // cover photos: one per city of the trip (Wikipedia lead image); several cities → the cover slides between them
 const photoKey=t=>uniq(stopsOf(t).map(x=>x.cityId||x.city)).join('|');
 const BADPIC=/map|karte|carte|chart|plan_of|locator|location|atlas|flag|emblem|coat_of_arms|seal_of|logo|diagram|\.svg/i;
-async function wikiPic(x){const c=CITY[x.cityId];const tries=c?[['en',c.lm],['en',c.en]]:[['ko',x.city],['en',x.city]];
+async function wikiPic(x){const c=CITY[x.cityId];const tries=c?[['en',c.lm],['en','Skyline of '+c.en],['en',c.en]]:[['ko',x.city],['en',x.city]];
   for(const[l,title]of tries){if(!title)continue;try{const r=await fetch(`https://${l}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g,'_'))}`);if(!r.ok)continue;const j=await r.json();const src=(j.thumbnail&&j.thumbnail.source)||(j.originalimage&&j.originalimage.source);if(!src||j.type==='disambiguation'||BADPIC.test(decodeURIComponent(src)))continue;
     const big=src.replace(/\/(\d+)px-/,'/1280px-');const ok=await new Promise(res=>{const im=new Image();im.onload=()=>res(big);im.onerror=()=>res(src);im.src=big});return {url:ok,page:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page||''}}catch(e){}}return null}
 // once per trip per session: a device still on an older version may store a different photo, and two devices must not keep overwriting each other
 const photoTried={};
-async function loadPhoto(t){const key=photoKey(t);if(t.cover||!key||(t.trip.photo&&t.trip.photo.key===key&&!(t.trip.photo.list||[t.trip.photo]).some(x=>BADPIC.test(decodeURIComponent(String(x.url||'').split('/').pop()))))||photoBusy[t.id]||photoTried[t.id+key])return;photoBusy[t.id]=1;photoTried[t.id+key]=1;
+async function loadPhoto(t){const key=photoKey(t);if(t.cover||!key||(t.trip.photo&&t.trip.photo.key===key&&!(t.trip.photo.list||[t.trip.photo]).some(x=>BADPIC.test(decodeURIComponent(String(x.url||'').split('/').pop())))&&(t.trip.photo.list||[1]).length>=key.split('|').length)||photoBusy[t.id]||photoTried[t.id+key])return;photoBusy[t.id]=1;photoTried[t.id+key]=1;
   try{const seen=new Set();const list=[];for(const x of stopsOf(t)){const k=x.cityId||x.city;if(!k||seen.has(k))continue;seen.add(k);const pic=await wikiPic(x);if(pic)list.push({...pic,city:cityOf(x)})}
     if(!list.length)return;t.trip.photo={url:list[0].url,page:list[0].page,key,...(list.length>1?{list}:{})};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
     if(sb&&user&&t.remote&&!dirty[t.id])pushTrip(t).catch(()=>{});if((ui.tab==='trips'||(t===T&&ui.tab==='trip'))&&!ui.sheet)render()}finally{delete photoBusy[t.id]}}
