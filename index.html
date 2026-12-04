@@ -454,6 +454,7 @@ function takeRemote(v){if(!v||!v.json||v.ts<=S.ts||v.ts===lastPush)return;try{co
 const days=()=>{const a=[];const{start,end}=T.trip;if(!start||!end)return a;for(let s=start;s<=end&&a.length<45;s=addD(s,1))a.push(s);return a};
 const fsorted=()=>[...T.flights].sort((a,b)=>(a.date+a.dep).localeCompare(b.date+b.dep));
 const outF=()=>fsorted()[0];
+const defCur=pre=>{const L=(T.lastCur||{})[pre?'pre':'trip'];const L0=curList();if(L&&L0.includes(L))return L;return pre?'KRW':(tripCur()||'KRW')};
 const tripCur=t=>{t=t||T;if(CITY[t.trip.cityId])return CITY[t.trip.cityId].cur;if(t.trip.cc&&CC2CUR[t.trip.cc])return CC2CUR[t.trip.cc];const c=CTRY[String(t.trip.country||'').trim().toLowerCase()]||CTRY[String(t.trip.city||'').trim().toLowerCase()];if(c)return c;const f=[...t.flights].sort((a,b)=>(a.date+a.dep).localeCompare(b.date+b.dep))[0];return f?AIRCUR[f.to]||null:null};
 const myCurs=()=>S.myCurs||[];
 const myName=()=>S.myName||(typeof user!=='undefined'&&user&&user.email?user.email.split('@')[0]:'')||'나';
@@ -856,7 +857,7 @@ const SH={
   <label class="f">메모<input id="p_memo" value="${esc(pM(p))}" placeholder="예약번호, 추천 메뉴 등"></label></div>${acts(['psave',p.id],p.id?['pdel',p.id]:null)}`},
  expense(a){const e=a.e||{};const ms=T.trip.members;const sp=e.split||ms;const custom=!!e.amounts;const dd=e.date||defExpDate(a.pre);const pre=dd<T.trip.start;return `<h3>${e.id?'지출 수정':'지출 입력'}</h3><div class="stack">
   <div class="seg" id="e_ph"><button type="button" class="${pre?'on':''}" data-act="ephase" data-ph="pre">출발 전 결제</button><button type="button" class="${pre?'':'on'}" data-act="ephase" data-ph="trip">여행 중</button></div>
-  <div class="g2"><label class="f">금액<input id="e_amt" inputmode="decimal" value="${esc(e.amt??'')}" placeholder="0" style="font:700 22px 'Space Grotesk',sans-serif"></label><label class="f">통화<select id="e_cur">${(()=>{const L0=curList();const def=e.cur||(L0.includes(S.lastCur)?S.lastCur:null)||tripCur()||'KRW';return L0.map(c=>`<option value="${c}" ${c===def?'selected':''}>${c}${rateOf(c)?'':' ⚠'}</option>`).join('')})()}</select></label></div><p class="note" id="e_conv" style="margin:0"></p>
+  <div class="g2"><label class="f">금액<input id="e_amt" inputmode="decimal" value="${esc(e.amt??'')}" placeholder="0" style="font:700 22px 'Space Grotesk',sans-serif"></label><label class="f">통화<select id="e_cur">${(()=>{const L0=curList();const def=e.cur||defCur(pre);return L0.map(c=>`<option value="${c}" ${c===def?'selected':''}>${c}${rateOf(c)?'':' ⚠'}</option>`).join('')})()}</select></label></div><p class="note" id="e_conv" style="margin:0"></p>
   <label class="f">내용<input id="e_title" value="${esc(e.title)}" placeholder="예: 저녁 식사"></label>
   <div class="g2"><label class="f">날짜<input type="date" id="e_date" value="${esc(dd)}" onchange="phSync()"></label><label class="f">카테고리<select id="e_cat">${CATS.map(([c])=>`<option value="${c}" ${c===(e.cat||(pre&&!e.id?'항공편':'음식'))?'selected':''}>${c}</option>`).join('')}</select></label>
   <label class="f">결제한 사람<select id="e_payer">${ms.map(m=>`<option value="${esc(m)}" ${m===e.payer?'selected':''}>${esc(m)}</option>`).join('')}</select></label><label class="f">결제 수단<select id="e_pay"><option value="card" ${e.pay!=='cash'?'selected':''}>카드</option><option value="cash" ${e.pay==='cash'?'selected':''}>현금</option></select></label></div>
@@ -969,7 +970,7 @@ document.addEventListener('click',async ev=>{
   case 'aiclose':aiClose();break;
   case 'acpick':acPick(el.dataset.w,+el.dataset.i);break;
   case 'acai':acAI(el.dataset.w);break;
-  case 'ephase':{const x=$('#e_date');if(x){x.value=defExpDate(el.dataset.ph==='pre');phSync()}break}
+  case 'ephase':{const pre=el.dataset.ph==='pre';const x=$('#e_date');if(x){x.value=defExpDate(pre);phSync()}const c=$('#e_cur');if(c&&!c.dataset.touched){c.value=defCur(pre);convNote();liveRate(c.value).then(convNote)}const k=$('#e_cat');if(k&&!k.dataset.touched&&!(ui.sheet.arg&&ui.sheet.arg.e&&ui.sheet.arg.e.id))k.value=pre?'항공편':'음식';break}
   case 'enewpre':openSheet('expense',{pre:true});break;
   case 'rec':{ui.recBusy=true;ui.recs=null;render();const ds=days(),n=ds.length;const h=T.hotels[0];
     const dayInfo=ds.map((d,i)=>{const fa=T.flights.find(f=>f.date===d&&i===0),fd=T.flights.find(f=>f.date===d&&i===n-1);return `D${i+1} ${d}${fa&&fa.arr?` (${fa.arr} 도착)`:''}${fd&&fd.dep?` (${fd.dep} 출발)`:''}: ${dayPlaces(d).map(p=>p.name).join(', ')||'비어 있음'}`}).join('\n');
@@ -1007,7 +1008,7 @@ ${dayInfo}`;
   case 'esave':{const amt=num(val('e_amt'));if(!isFinite(amt)||amt<=0){toast('금액을 확인해주세요');return}const sp=[...document.querySelectorAll('.e_sp:checked')].map(x=>x.value);if(!sp.length){toast('나눌 사람을 한 명 이상 고르세요');return}
     let amounts=null;if($('#e_split').dataset.mode==='amt'){amounts={};sp.forEach(m=>amounts[m]=num(document.querySelector(`.e_am[data-m="${CSS.escape(m)}"]`).value)||0);const s=Object.values(amounts).reduce((a,b)=>a+b,0);if(Math.abs(s-amt)>Math.max(1,amt*.001)){toast(`분담 합계 ${nf(s,2)} ≠ 금액 ${nf(amt,2)}`);return}}
     const old=T.expenses.find(x=>x.id===id);const cur=val('e_cur');const keep=old&&old.cur===cur;el.disabled=true;const lv=keep?null:await liveRate(cur);el.disabled=false;if(!keep&&!lv&&!rateOf(cur)){toast(`${cur} 환율이 없어요. 통계 → 환율에서 넣어주세요`);return}const e={id:old?old.id:uid(),title:val('e_title')||val('e_cat'),date:val('e_date'),amt,cur,cat:val('e_cat'),payer:val('e_payer'),pay:val('e_pay'),split:sp,rate:keep?old.rate:(lv?lv.r:rateOf(cur))};if(lv&&cur!=='KRW'){T.rates[cur]=lv.r}if(amounts)e.amounts=amounts;
-    if(old){Object.keys(old).forEach(k=>delete old[k]);Object.assign(old,e)}else T.expenses.push(e);S.lastCur=cur;save();closeSheet();toast('저장했어요');break}
+    if(old){Object.keys(old).forEach(k=>delete old[k]);Object.assign(old,e)}else T.expenses.push(e);T.lastCur={...(T.lastCur||{}),[e.date<T.trip.start?'pre':'trip']:cur};save();closeSheet();toast('저장했어요');break}
   case 'edel':T.expenses=T.expenses.filter(x=>x.id!==id);save();closeSheet();break;
   case 'receipt':$('#rcpt').click();break;
   case 'settle':{const k=el.dataset.k;if(T.settled[k])delete T.settled[k];else T.settled[k]=Date.now();save();render();break}
@@ -1019,7 +1020,7 @@ ${dayInfo}`;
   }
 });
 function sumCheck(){const o=$('#e_sum');if(!o)return;if($('#e_split').dataset.mode!=='amt'){o.textContent='';return}const amt=num(val('e_amt'))||0;let s=0;document.querySelectorAll('.e_sp:checked').forEach(c=>{s+=num(document.querySelector(`.e_am[data-m="${CSS.escape(c.value)}"]`).value)||0});const r=amt-s;o.innerHTML=Math.abs(r)<.01?'<span style="color:var(--ok)">분담 합계가 맞아요</span>':`남은 금액 <b>${nf(+r.toFixed(2),2)}</b>`}
-document.addEventListener('change',ev=>{if(ev.target.id==='e_cat')ev.target.dataset.touched='1'});
+document.addEventListener('change',ev=>{if(ev.target.id==='e_cat'||ev.target.id==='e_cur')ev.target.dataset.touched='1'});
 document.addEventListener('keydown',ev=>{if(ev.target.id==='ai_msg'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();const b=document.querySelector('[data-act=chatsend]');if(b&&!b.disabled)b.click()}});
 document.addEventListener('input',ev=>{const id=ev.target.id;if(id==='e_title'){const c=$('#e_cat');if(c&&!c.dataset.touched){const t=ev.target.value;const g=[[/항공|비행기|flight|air/i,'항공편'],[/호텔|숙소|숙박|에어비앤비|hotel|airbnb|료칸/i,'숙소'],[/렌터카|렌트|rent/i,'렌터카'],[/지하철|버스|기차|택시|교통|패스|train|taxi|subway|metro/i,'대중교통'],[/커피|카페|음료|맥주|술|coffee|cafe|beer/i,'음료'],[/입장|티켓|투어|체험|ticket|tour/i,'활동'],[/기념품|쇼핑|면세|shopping/i,'쇼핑'],[/주유|기름|fuel|gas/i,'연료비'],[/마트|편의점|슈퍼|grocery/i,'식료품'],[/식사|점심|저녁|아침|라멘|스시|맛집|lunch|dinner|breakfast/i,'음식']].find(x=>x[0].test(t));if(g)c.value=g[1]}}if(ev.target.dataset&&ev.target.dataset.ac){acInput(ev.target);return}if(id==='ai_msg'){ui.aiDraft=ev.target.value;ev.target.style.height='auto';ev.target.style.height=Math.min(ev.target.scrollHeight,140)+'px';return}if(id==='cityq'){$('#citylist').innerHTML=cityRows(ev.target.value);geoSearch(ev.target.value);return}if(id==='cq'){$('#clist').innerHTML=curRows(ev.target.value);return}if(ev.target.dataset.daystart!=null){return}if(id==='e_amt'||id==='e_cur'){convNote();if(id==='e_cur')liveRate(val('e_cur')).then(convNote)}if(ev.target.closest&&ev.target.closest('#e_split')||id==='e_amt')sumCheck()});
 document.addEventListener('change',ev=>{const el=ev.target;if(el.dataset.daystart!=null&&el.value){T.trip.dayStart=el.value;save();render();return}if(el.dataset.rate){const v=num(el.value);if(isFinite(v)&&v>0){T.rates[el.dataset.rate]=v;T.rates._user=1;T.ratesDate=ymd(new Date());save()}}if(el.classList.contains('e_sp'))sumCheck()});
@@ -1033,7 +1034,7 @@ $('#impfile').addEventListener('change',async ev=>{const f=ev.target.files[0];ev
 $('#cover').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;try{const bmp=await createImageBitmap(f);const w=Math.min(1280,bmp.width),h=Math.round(bmp.height*w/bmp.width);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(bmp,0,0,w,h);T.cover=c.toDataURL('image/jpeg',.78);save();render();toast('표지 사진을 바꿨어요')}catch(e){toast('사진을 읽지 못했어요')}});
 $('#rcpt').addEventListener('change',async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;openSheet('scan');
   try{const r=await ask(`이 영수증 사진에서 정보를 읽어 JSON 객체 하나만 답하세요: {"title":"가게 이름 또는 품목 요약(한국어 가능)","amount":총액숫자,"currency":"ISO 통화코드 (${ALLC.join(',')} 중)","date":"YYYY-MM-DD 또는 빈 문자열","category":"${CATS.map(c=>c[0]).join('|')} 중 하나"}. 총액은 세금 포함 최종 결제 금액.`,{images:[f]});
-    const cur=ALLC.includes(String(r.currency).toUpperCase())?String(r.currency).toUpperCase():(S.lastCur||'KRW');
+    const cur=ALLC.includes(String(r.currency).toUpperCase())?String(r.currency).toUpperCase():defCur(false);
     openSheet('expense',{e:{title:String(r.title||''),amt:+r.amount||'',cur,date:/^\d{4}-\d\d-\d\d$/.test(r.date)?r.date:ymd(new Date()),cat:CATS.some(c=>c[0]===r.category)?r.category:'음식',split:T.trip.members,pay:'card'}});toast('영수증에서 읽었어요. 확인 후 저장하세요')}catch(e){closeSheet();toast(aiErr(e))}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='mem_add'){e.preventDefault();document.querySelector('[data-act=memadd]').click();return}if(e.key==='Escape'&&ui.sheet)closeSheet()});
 
