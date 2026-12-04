@@ -767,7 +767,7 @@ async function loadPhoto(t){if(t.cover||(t.trip.photo&&t.trip.photo.key===(t.tri
   const tries=c?[['en',c.lm],['en',c.en]]:[['ko',t.trip.city],['en',t.trip.city]];
   for(const[l,title]of tries){if(!title)continue;try{const r=await fetch(`https://${l}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g,'_'))}`);if(!r.ok)continue;const j=await r.json();const src=(j.thumbnail&&j.thumbnail.source)||(j.originalimage&&j.originalimage.source);if(!src||j.type==='disambiguation')continue;
     const big=src.replace(/\/(\d+)px-/,'/1280px-');const ok=await new Promise(res=>{const im=new Image();im.onload=()=>res(big);im.onerror=()=>res(src);im.src=big});
-    t.trip.photo={url:ok,page:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page||'',key};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if((ui.tab==='trips'||(t===T&&ui.tab==='trip'))&&!ui.sheet)render();break}catch(e){}}
+    t.trip.photo={url:ok,page:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page||'',key};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(sb&&user&&t.remote&&!dirty[t.id])pushTrip(t).catch(()=>{});if((ui.tab==='trips'||(t===T&&ui.tab==='trip'))&&!ui.sheet)render();break}catch(e){}}
   photoBusy[t.id]=0}
 function tState(t){const td=ymd(new Date());return td<t.trip.start?'up':td>t.trip.end?'past':'now'}
 function tDday(t){const td=ymd(new Date());if(td<t.trip.start)return `D-${Math.round((pd(t.trip.start)-pd(td))/864e5)}`;if(td<=t.trip.end){let n=0;for(let s=t.trip.start;s<=td;s=addD(s,1))n++;return `여행 ${n}일차`}return '다녀온 여행'}
