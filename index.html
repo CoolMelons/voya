@@ -276,6 +276,24 @@ body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .tx .ic svg{display:block}
 .clh{font-size:12px;color:var(--mute);font-weight:700;padding:10px 14px 4px;background:var(--surf2);position:sticky;top:0}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav.tabs,header.top,.sheet{background:var(--surf)}}
+
+/* compact sizing (denser, less "big-button") — inputs stay 16px so iOS does not zoom on focus */
+body{font-size:15px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1{font-size:24px}h2{font-size:16px;margin:22px 4px 8px}h3{font-size:15px}.sheet h3{font-size:18px;margin-bottom:12px}
+.sub{font-size:13px}.note{font-size:12px}
+.card{padding:14px;border-radius:18px}
+button,.btn{font-size:14px;min-height:40px;padding:0 14px;border-radius:12px}
+.seg button{min-height:34px}.setrow{padding:11px 4px}.opt1{padding:11px 13px}
+.switch{font-size:16px;min-height:40px}header.top{padding-bottom:6px}
+.kp .card{padding:12px}.kp b{font-size:15px}
+.pass .iata{font-size:clamp(28px,8.5vw,36px)}.pass .m b{font-size:15px}.pass .t{padding:12px 14px 2px}.pass .m{padding:10px 14px 14px}
+.money{padding:18px}.money .big{font-size:clamp(28px,8.5vw,38px)}
+.hero{min-height:196px;padding:18px}.hero .city{font-size:clamp(28px,8vw,36px)}
+.tcard{min-height:152px}.tc-city{font-size:26px}
+.ti .ds{font-size:12.5px}.leg .chip b{padding:2px 7px}
+nav.tabs{padding:3px!important;border-radius:22px!important}nav.tabs a{min-height:38px!important;padding:3px 0!important;font-size:10px!important}nav.tabs a svg{width:19px!important;height:19px!important}
+.aitab .aidot{width:22px!important;height:22px!important}.aitab .aidot svg{width:13px!important;height:13px!important}
+.fab{width:46px!important;height:46px!important;font-size:22px!important;bottom:calc(64px + env(safe-area-inset-bottom))!important}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
