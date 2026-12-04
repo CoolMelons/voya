@@ -23,6 +23,13 @@ die() { printf '\033[31m실패:\033[0m %s\n' "$*" >&2; exit 1; }
 
 : "${SUPABASE_DB_URL:?SUPABASE_DB_URL 없음}"
 : "${AGE_PUBLIC_KEY:?AGE_PUBLIC_KEY 없음}"
+# accept a pasted "Public key: age1…" line, extra spaces or line breaks: keep only the age1… key itself
+AGE_KEY=$(printf '%s' "$AGE_PUBLIC_KEY" | grep -o 'age1[0-9a-z]\{50,\}' | head -1)
+if [ -z "$AGE_KEY" ]; then
+  if printf '%s' "$AGE_PUBLIC_KEY" | grep -q 'AGE-SECRET-KEY'; then echo "AGE_PUBLIC_KEY 에 개인키(AGE-SECRET-KEY)가 들어가 있어요. 공개키(age1…)로 바꾸고, 개인키는 새로 만드세요." >&2
+  else echo "AGE_PUBLIC_KEY 에서 age1… 공개키를 찾지 못했어요" >&2; fi
+  exit 1
+fi
 : "${RCLONE_REMOTE:?RCLONE_REMOTE 없음}"
 
 # ── 1. DB — 역할 / 스키마 / 데이터를 나눠 받는다 ──────────────
@@ -107,7 +114,7 @@ fi
 log "압축·암호화"
 TAR="$WORK/voya-$STAMP.tar.gz"
 tar -czf "$TAR" -C "$WORK" "voya-$STAMP"
-age -r "$AGE_PUBLIC_KEY" -o "$TAR.age" "$TAR"
+age -r "$AGE_KEY" -o "$TAR.age" "$TAR"
 rm -f "$TAR"
 SIZE=$(du -h "$TAR.age" | cut -f1)
 
