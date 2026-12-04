@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VOYA 여행 플래너</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2340ff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="VOYA"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2340ff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="VOYA"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -188,7 +188,7 @@ nav.tabs a.on svg{color:var(--pri)}
 .lfit{position:absolute;right:12px;top:12px;z-index:500;box-shadow:var(--sh)}
 body.athome nav.tabs,body.athome .fab{display:none}
 body.athome{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-.brand{font:700 22px/1 "Space Grotesk",sans-serif;letter-spacing:.04em}
+.brand{font:700 22px/1 "Space Grotesk",sans-serif;letter-spacing:.02em}.bmark{flex:none;margin-right:6px;vertical-align:-5px}
 .switch svg{color:var(--ink)}
 .tcard{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;width:100%;min-height:180px;padding:16px 18px;margin:10px 0;border-radius:24px;color:#fff;text-align:start;background:linear-gradient(140deg,#1e3bff,#4b2cf0 60%,#7a2ee6);background-size:cover;background-position:center;box-shadow:0 10px 24px rgb(20 30 90/.18);white-space:normal}
 .tcard .dd{font:700 13px/1 "Space Grotesk","Noto Sans KR",sans-serif;background:rgb(0 0 0/.28);backdrop-filter:blur(6px);padding:7px 10px;border-radius:99px}
@@ -485,7 +485,7 @@ function render(){
   document.body.classList.toggle('athome',ui.tab==='trips');
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===ui.tab));
   $('#tname').dataset.act=ui.tab==='trips'?'':'gohome';
-  $('#tname').innerHTML=ui.tab==='trips'?'<span class="brand">VOYA</span>':`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg><span style="overflow:hidden;text-overflow:ellipsis">${esc(T.trip.name)}</span>`;
+  $('#tname').innerHTML=ui.tab==='trips'?'<svg class="bmark" width="26" height="26" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 18 H35 L50 60 L65 18 H88 L60 86 H40 Z" fill="#2340FF"/><path d="M50 60 L66 28" stroke="var(--bg,#f1f2f6)" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 8"/><g transform="translate(57 2) scale(1.45)"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" fill="#E3401D"/></g></svg><span class="brand">VOYA</span>':`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg><span style="overflow:hidden;text-overflow:ellipsis">${esc(T.trip.name)}</span>`;
   $('#view').innerHTML=({trips:vTrips,trip:vHome,plan:vPlan,map:vMap,wallet:vWallet})[ui.tab]();
   if(ui.tab==='map')drawMap();
 }
