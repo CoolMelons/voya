@@ -624,7 +624,7 @@ const aiFlight=f=>ask(`항공편 ${f.no}, 운항일 ${f.date||'미정'}. 웹 검
 const aiGeo=q=>ask(`"${q}" ${whereTxt(T)?'('+whereTxt(T)+')':''}의 위치를 JSON 객체 하나로만 답하세요: {"name":"한국어 이름","lat":위도숫자,"lng":경도숫자,"addr":"짧은 주소"}. 확실하지 않으면 {"error":"unknown"}.`);
 
 /* ---------- place search: Kakao Map for Korea, OpenStreetMap (Photon) elsewhere, AI as fallback ---------- */
-const KAKAO_JS='';// Kakao JavaScript key (public by design, locked to the site's domain in the Kakao console)
+const KAKAO_JS='a59c080f9119527c88fbf2095331b3f1';// Kakao JavaScript key (public by design, locked to the site's domain in the Kakao console)
 const kkKey=()=>{try{return localStorage.getItem('voya-kakao')||KAKAO_JS}catch(e){return KAKAO_JS}};
 const isKR=t=>stopsOf(t).some(x=>x.cc==='KR'||/한국|대한민국|korea/i.test(x.country||'')||(CITY[x.cityId]&&CITY[x.cityId].cur==='KRW'));
 const useKK=()=>!!kkKey()&&isKR(T);
