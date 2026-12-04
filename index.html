@@ -304,6 +304,12 @@ nav.tabs{padding:3px!important;border-radius:22px!important}nav.tabs a{min-heigh
 .xp{display:flex;align-items:center;gap:6px;min-width:0;flex:1}.xp .av{width:30px;height:30px;font-size:12px;margin:0;flex:none}.xp .xar{flex:none;color:var(--mute)}.xn{display:flex;flex-direction:column;min-width:0;margin-left:6px;line-height:1.25}.xn b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xn span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .stoprow{display:grid;grid-template-columns:22px minmax(0,1fr) 142px auto;gap:6px;align-items:end;margin-top:8px}.stoprow .sn{align-self:end;margin-bottom:11px;width:22px;height:22px;border-radius:50%;background:var(--pri2);color:var(--pri);font:700 11px/22px 'Space Grotesk',sans-serif;text-align:center}.stoprow .f{font-size:11px;gap:2px}.stoprow input{min-height:44px;padding:6px 8px}.stoprow .citybtn{min-width:0;min-height:44px;font-size:14px;padding:0 10px}.stoprow .citybtn .sub{display:none}.stoprow .citybtn>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stoprow .del{min-height:44px}
+
+/* iOS gives date/time inputs an intrinsic width that ignores the grid: keep them inside their column */
+input[type=date],input[type=time],input[type=datetime-local]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
+label,.f{min-width:0}
+.kp .card{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
