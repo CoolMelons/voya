@@ -1,6 +1,6 @@
 name: 일일 백업
 
-# Supabase(DB + Storage) → age 암호화 → Google 드라이브 (VOYA/backup)
+# Supabase(DB + Storage) → age 암호화 → pCloud (VOYA/backup)
 # 예약 실행과 수동 실행만 한다 — 푸시로는 돌지 않는다.
 on:
   schedule:
@@ -31,21 +31,22 @@ jobs:
           curl -fsS https://rclone.org/install.sh | sudo bash
           curl -fsSL https://github.com/supabase/cli/releases/latest/download/supabase_linux_amd64.tar.gz | sudo tar -xz -C /usr/local/bin supabase
 
-      - name: rclone 설정 (Google 드라이브)
+      - name: rclone 설정 (pCloud)
         env:
-          GDRIVE_TOKEN: ${{ secrets.GDRIVE_TOKEN }}
+          PCLOUD_TOKEN: ${{ secrets.PCLOUD_TOKEN }}
+          PCLOUD_HOSTNAME: ${{ vars.PCLOUD_HOSTNAME || 'api.pcloud.com' }}
         run: |
           set -e
-          if [ -z "${GDRIVE_TOKEN:-}" ]; then echo "GDRIVE_TOKEN 시크릿이 없습니다"; exit 1; fi
+          if [ -z "${PCLOUD_TOKEN:-}" ]; then echo "PCLOUD_TOKEN 시크릿이 없습니다"; exit 1; fi
           mkdir -p ~/.config/rclone
           cat > ~/.config/rclone/rclone.conf <<CONF
-          [gdrive]
-          type = drive
-          scope = drive.file
-          token = ${GDRIVE_TOKEN}
+          [pcloud]
+          type = pcloud
+          hostname = ${PCLOUD_HOSTNAME}
+          token = ${PCLOUD_TOKEN}
           CONF
-          rclone mkdir "gdrive:VOYA/backup/daily"   || { echo "Google 드라이브 연결 실패 — GDRIVE_TOKEN 확인"; exit 1; }
-          rclone mkdir "gdrive:VOYA/backup/monthly" || true
+          rclone mkdir "pcloud:VOYA/backup/daily"   || { echo "pCloud 연결 실패 — PCLOUD_TOKEN, PCLOUD_HOSTNAME(유럽 서버면 eapi.pcloud.com) 확인"; exit 1; }
+          rclone mkdir "pcloud:VOYA/backup/monthly" || true
 
       - name: 백업 실행
         env:
@@ -53,5 +54,5 @@ jobs:
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           AGE_PUBLIC_KEY:       ${{ secrets.AGE_PUBLIC_KEY }}
-          RCLONE_REMOTE:        ${{ vars.RCLONE_REMOTE || 'gdrive:VOYA/backup' }}
+          RCLONE_REMOTE:        ${{ vars.RCLONE_REMOTE || 'pcloud:VOYA/backup' }}
         run: ./scripts/backup.sh

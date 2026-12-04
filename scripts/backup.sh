@@ -8,7 +8,7 @@
 #     SUPABASE_URL         https://xxxx.supabase.co
 #     SUPABASE_SERVICE_KEY service_role 키  ← Storage 백업에만 사용
 #     AGE_PUBLIC_KEY       age1... (공개키. 복호화 불가 — 유출돼도 안전)
-#     RCLONE_REMOTE        예: gdrive:VOYA/backup
+#     RCLONE_REMOTE        예: pcloud:VOYA/backup
 # ─────────────────────────────────────────────────────────────
 set -Eeuo pipefail
 

@@ -1,0 +1,62 @@
+// VOYA family AI proxy: logged-in, allow-listed users call Claude with the server's key.
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const MODELS = ["claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5"];
+const DEFAULT_MODEL = "claude-sonnet-5-5";
+const ORIGINS = ["https://coolmelons.github.io", "http://localhost:8000", "http://127.0.0.1:8000"];
+
+function cors(req: Request) {
+  const o = req.headers.get("origin") ?? "";
+  return {
+    "access-control-allow-origin": ORIGINS.includes(o) ? o : ORIGINS[0],
+    "access-control-allow-headers": "authorization, x-client-info, apikey, content-type",
+    "access-control-allow-methods": "POST, OPTIONS",
+    "vary": "origin",
+  };
+}
+const json = (req: Request, status: number, body: unknown) =>
+  new Response(JSON.stringify(body), { status, headers: { ...cors(req), "content-type": "application/json" } });
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: cors(req) });
+  if (req.method !== "POST") return json(req, 405, { error: "method" });
+
+  const url = Deno.env.get("SUPABASE_URL")!;
+  const admin = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+  const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+  const { data: u, error: ue } = await admin.auth.getUser(token);
+  if (ue || !u?.user?.email) return json(req, 401, { error: "login" });
+  const user = u.user;
+
+  // Every account is created by the admin (sign-ups are off), so any signed-in user may use it.
+  // A row in ai_allow overrides the daily limit for that email (0 blocks the account).
+  const { data: row } = await admin.from("ai_allow").select("daily_limit").ilike("email", user.email!).maybeSingle();
+  const allow = { daily_limit: row?.daily_limit ?? 40 };
+  if (allow.daily_limit <= 0) return json(req, 403, { error: "not_granted" });
+  const key = Deno.env.get("ANTHROPIC_API_KEY");
+
+  let body: any;
+  try { body = await req.json(); } catch { return json(req, 400, { error: "body" }); }
+
+  if (body?.ping) {
+    const day = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    const { data: use } = await admin.from("ai_usage").select("n").eq("user_id", user.id).eq("day", day).maybeSingle();
+    return json(req, 200, { ok: !!key, used: use?.n ?? 0, limit: allow.daily_limit });
+  }
+  if (!key) return json(req, 503, { error: "server_nokey" });
+  if (!Array.isArray(body?.content) || JSON.stringify(body.content).length > 12_000_000) return json(req, 400, { error: "body" });
+
+  const { data: n } = await admin.rpc("ai_bump", { uid: user.id, lim: allow.daily_limit });
+  if (n === null || n === undefined) return json(req, 429, { error: "quota", limit: allow.daily_limit });
+
+  const model = MODELS.includes(body.model) ? body.model : DEFAULT_MODEL;
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
+    body: JSON.stringify({ model, max_tokens: Math.min(+body.max_tokens || 4000, 8000), messages: [{ role: "user", content: body.content }] }),
+  });
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok) return json(req, r.status === 429 ? 429 : 502, { error: r.status === 429 ? "rate_limited" : "upstream", status: r.status, detail: out?.error?.message });
+  if (out?.usage) await admin.rpc("ai_tokens", { uid: user.id, i: out.usage.input_tokens ?? 0, o: out.usage.output_tokens ?? 0 });
+  return json(req, 200, { content: out.content, usage: out.usage, used: n, limit: allow.daily_limit });
+});
