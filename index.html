@@ -208,8 +208,12 @@ body.onai{overflow:hidden}.bub{max-width:88%;padding:10px 14px;border-radius:18p
 .wrow{flex-wrap:wrap}.wrow button{white-space:nowrap;flex:1 1 auto}
 .hic.nb{display:grid;place-content:center;gap:1px;text-align:center;line-height:1}.hic.nb b{font-size:20px}.hic.nb small{font:600 10px/1 'Noto Sans KR',sans-serif;opacity:.85}
 .tcard{position:relative}.tmore{position:absolute;top:12px;right:12px;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;border:0;background:rgb(0 0 0/.28);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.opt1.danger{color:var(--acc)}
+.opt1.danger{color:#fff;background:#e5484d;border-color:#e5484d;font-weight:700}.opt1.danger .sub{color:rgb(255 255 255/.85)}
 .pass .t .sub{white-space:nowrap}
+button.danger{background:#e5484d;color:#fff;border:0;font-weight:700}button.danger:active{background:#c93c41}
+nav.tabs{padding:4px!important;border-radius:24px!important}nav.tabs a{min-height:44px!important;padding:4px 0!important;font-size:10.5px!important;gap:1px!important;border-radius:20px!important}nav.tabs a svg{width:20px!important;height:20px!important}
+.aitab .aidot{width:24px!important;height:24px!important;margin-top:0!important}.aitab .aidot svg{width:14px!important;height:14px!important}
+.fab{width:50px!important;height:50px!important;font-size:24px!important;bottom:calc(72px + env(safe-area-inset-bottom))!important}
 .brand{font:700 22px/1 "Space Grotesk",sans-serif;letter-spacing:.02em}.bmark{flex:none;margin-right:6px;vertical-align:-5px}
 .switch svg{color:var(--ink)}
 .tcard{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;width:100%;min-height:180px;padding:16px 18px;margin:10px 0;border-radius:24px;color:#fff;text-align:start;background:linear-gradient(140deg,#1e3bff,#4b2cf0 60%,#7a2ee6);background-size:cover;background-position:center;box-shadow:0 10px 24px rgb(20 30 90/.18);white-space:normal}
@@ -795,7 +799,7 @@ function geoSearch(q){clearTimeout(geoT);q=String(q||'').trim();if(q.length<2)re
 function curRows(q){q=String(q||'').trim().toLowerCase();return ALLC.filter(c=>c!=='KRW'&&!MAJOR.includes(c)&&!myCurs().includes(c)&&(!q||c.toLowerCase().includes(q)||(CNAME[c]||[c]).some(x=>x.toLowerCase().includes(q)))).map(c=>`<button data-act="curpick" data-c="${c}"><span>${c} <span class="sub">${esc(cname(c))}</span></span><span class="sub">+</span></button>`).join('')}
 function openSheet(kind,arg){ui.sheet={kind,arg};$('#sb').innerHTML=SH[kind](arg);if(kind==='expense'){convNote();liveAll().then(convNote)}$('#sheet').classList.add('on');$('#scrim').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{const f=$('#sb input:not([type=hidden]),#sb button');},50)}
 function closeSheet(){ui.sheet=null;$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');document.body.style.overflow='';render()}
-const acts=(save,del)=>`<div class="acts">${del?`<button class="ghost" data-act="${del[0]}" data-id="${del[1]}" data-confirm="한 번 더 누르면 삭제">삭제</button>`:''}<button data-act="close">취소</button><button class="pri" data-act="${save[0]}" data-id="${save[1]||''}">저장</button></div>`;
+const acts=(save,del)=>`<div class="acts">${del?`<button class="danger" data-act="${del[0]}" data-id="${del[1]}" data-confirm="한 번 더 누르면 삭제">삭제</button>`:''}<button data-act="close">취소</button><button class="pri" data-act="${save[0]}" data-id="${save[1]||''}">저장</button></div>`;
 const SH={
  fabh(){return `<h3>추가하기</h3>
   <button class="opt" data-act="fnew"><span class="hic">✈</span><span><b>항공권</b><br><span class="sub">편명으로 자동 채우기</span></span></button>
@@ -847,7 +851,7 @@ const SH={
   ${!isNew&&user&&T.remote&&T.invite?`<button class="pri wide" style="margin-top:8px" data-act="invite">앱 쓰는 동행자 초대 링크 보내기</button><p class="note" style="margin:6px 0 0">링크로 들어온 사람은 자기 계정 이름으로 자동 추가되고, 같이 편집할 수 있어요. 앱을 안 쓰는 사람은 이름만 추가하면 정산에 들어가요.</p>`:`<p class="note" style="margin:6px 0 0">앱을 안 쓰는 사람은 이름만 추가하세요. 앱을 쓰는 동행자는 ${user?'여행을 저장한 뒤':'로그인하고 여행을 저장한 뒤'} 초대 링크로 부를 수 있어요.</p>`}</div>
   ${isNew?'':`<div class="g2"><label class="f">${LANG==='en'?'Budget':'예산'} (${HOME()})<input id="t_bud" inputmode="decimal" value="${T.budget&&homeRate()?+(T.budget/homeRate()).toFixed(NODEC.includes(HOME())?0:2):''}" placeholder="없음"></label><label class="f">카드 수수료 %<input id="t_fee" inputmode="decimal" value="${T.fee||''}" placeholder="0"></label></div><p class="note" style="margin:0">${LANG==='en'?`The card fee applies only to card payments not in ${HOME()}.`:`카드 수수료는 기준 통화(${HOME()})가 아닌 통화를 카드로 결제한 지출에만 붙어요.`}</p>
   ${T.cover?`<button data-act="coverreset">기본 도시 사진으로 되돌리기</button>`:''}
-  <button class="ghost wide" style="color:var(--acc)" data-act="tripdel" data-id="${T.id}" data-confirm="${own?'한 번 더 누르면 삭제돼요':'한 번 더 누르면 나가요'}">${own?'여행 삭제':'이 여행에서 나가기'}</button>`}
+  <button class="danger wide" data-act="tripdel" data-id="${T.id}" data-confirm="${own?'한 번 더 누르면 삭제돼요':'한 번 더 누르면 나가요'}">${own?'여행 삭제':'이 여행에서 나가기'}</button>`}
   </div>${acts([isNew?'tripcreate':'tripsave'],null)}`},
  flight(f){f=f||{};return `<h3>${f.id?'항공권 수정':'항공권 추가'}</h3><div class="stack"><div class="g2"><label class="f">편명<input id="f_no" value="${esc(f.no)}" placeholder="KE723" autocapitalize="characters"></label><label class="f">운항일<input type="date" id="f_date" value="${esc(f.date||T.trip.start)}"></label></div>
   <button class="soft wide" data-act="fai" ${sample?'':'disabled'}>AI로 나머지 채우기</button><p class="note" id="f_msg" style="margin:0"></p>
