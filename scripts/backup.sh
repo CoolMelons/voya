@@ -93,6 +93,15 @@ else
   log "Storage 건너뜀 (SUPABASE_URL / SERVICE_KEY 미설정)"
 fi
 
+# ── 3b. 앱 코드 (git 전체 이력) ──────────────────────────────
+#    GitHub 저장소가 사라져도 이 파일 하나로 되살린다: git clone voya.bundle voya
+if git -C "${GITHUB_WORKSPACE:-.}" rev-parse --git-dir >/dev/null 2>&1; then
+  log "코드 백업 (git bundle)"
+  git -C "${GITHUB_WORKSPACE:-.}" bundle create "$OUT/code-voya.bundle" --all >/dev/null 2>&1 \
+    && echo "code_commit,$(git -C "${GITHUB_WORKSPACE:-.}" rev-parse --short HEAD)" >> "$OUT/manifest.csv" \
+    || log "  코드 번들 실패 — 계속 진행"
+fi
+
 # ── 4. 압축 → 암호화 ────────────────────────────────────────
 #    age 공개키 암호화. CI에는 공개키만 둔다 = CI가 털려도 과거 백업은 못 연다.
 log "압축·암호화"

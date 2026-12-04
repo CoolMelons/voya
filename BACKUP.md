@@ -2,7 +2,7 @@
 
 VOYA 저장소에는 OOAK와 같은 두 워크플로가 들어 있습니다.
 
-- **일일 백업** (`.github/workflows/backup.yml`) — 매일 03:35 KST. Supabase DB(역할·스키마·데이터)와 Storage를 받아 age 공개키로 암호화한 뒤 pCloud `VOYA/backup/daily`에 올립니다. 30일 보관, 매월 1일본은 `monthly`에 400일 보관.
+- **일일 백업** (`.github/workflows/backup.yml`) — 매일 03:35 KST. Supabase DB(역할·스키마·데이터)와 Storage, 그리고 **앱 코드 전체 이력(git bundle)**을 받아 age 공개키로 암호화한 뒤 pCloud `VOYA/backup/daily`에 올립니다. 30일 보관, 매월 1일본은 `monthly`에 400일 보관.
 - **프로젝트 정지 방지** (`.github/workflows/keepalive.yml`) — 월·목 11:10 KST에 DB에 쿼리 하나를 보내 무료 플랜의 7일 무활동 정지를 막습니다.
 
 시크릿이 없으면 두 작업 모두 실패합니다. 아래 값을 GitHub → CoolMelons/voya → Settings → Secrets and variables → Actions → **New repository secret** 에 넣으세요.
@@ -22,3 +22,7 @@ VOYA 저장소에는 OOAK와 같은 두 워크플로가 들어 있습니다.
 ## pCloud 서버 지역
 
 pCloud 계정이 유럽(EU) 데이터 지역이면 저장소 Settings → Secrets and variables → Actions → **Variables** 탭에 `PCLOUD_HOSTNAME` = `eapi.pcloud.com` 을 추가하세요. 미국 지역이면 아무것도 안 해도 됩니다.
+
+## 코드 복구
+
+백업 파일을 풀면 `code-voya.bundle`이 들어 있어요. `git clone code-voya.bundle voya` 로 저장소 전체(모든 커밋)가 되살아납니다. Supabase 함수 코드(`supabase/functions/ai`)와 SQL(`supabase/*.sql`)도 이 안에 있어요.
