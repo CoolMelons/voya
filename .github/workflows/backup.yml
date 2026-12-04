@@ -24,7 +24,12 @@ jobs:
         run: |
           set -e
           sudo apt-get update -qq
-          sudo apt-get install -y -qq jq age curl
+          sudo apt-get install -y -qq jq curl
+          # age from the official release: newer keys (age1pq…, post-quantum) need v1.3+ and its bundled plugins
+          AGE_V=v1.3.2
+          curl -fsSL "https://github.com/FiloSottile/age/releases/download/${AGE_V}/age-${AGE_V}-linux-amd64.tar.gz" | tar xz -C /tmp
+          sudo install -m 755 /tmp/age/age* /usr/local/bin/
+          age --version
           sudo sh -c 'echo "deb https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
           curl -fsS https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/pgdg.gpg
           sudo apt-get update -qq
