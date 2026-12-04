@@ -310,6 +310,12 @@ input[type=date],input[type=time],input[type=datetime-local]{-webkit-appearance:
 input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
 label,.f{min-width:0}
 .kp .card{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+/* Poor Story (YoonDesign, SIL OFL 1.1 — fonts/PoorStory-OFL.txt): titles only; numbers and small text keep the UI font */
+@font-face{font-family:'Poor Story';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poor-story-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Poor Story';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poor-story-korean.woff2) format('woff2');unicode-range:U+1100-11FF,U+3000-303F,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF,U+FF00-FFEF}
+h1,h2,.sheet h3,.hero .city,.tc-city,.hf{font-family:'Poor Story','Noto Sans KR',sans-serif;font-weight:400!important;letter-spacing:0}
+h1{font-size:28px}h2{font-size:19px}.sheet h3{font-size:21px}.hero .city{font-size:clamp(32px,9vw,42px)}.tc-city{font-size:30px}.hf{font-size:21px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
@@ -744,7 +750,7 @@ function render(){
   document.body.classList.toggle('athome',ui.tab==='trips');
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===ui.tab||(a.dataset.t==='ai'&&!!ui.aiOpen)));if(ui.aiOpen)renderAI();
   $('#tname').dataset.act=ui.tab==='trips'?'':'gohome';
-  $('#tname').innerHTML=ui.tab==='trips'?BRAND:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg><span style="overflow:hidden;text-overflow:ellipsis">${esc(tName(T))}</span>`;
+  $('#tname').innerHTML=ui.tab==='trips'?BRAND:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg><span class="hf" style="overflow:hidden;text-overflow:ellipsis">${esc(tName(T))}</span>`;
   $('#view').innerHTML=({trips:vTrips,trip:vHome,plan:vPlan,map:vMap,wallet:vWallet})[ui.tab]();
   if(ui.tab==='map')drawMap();
 }
@@ -1204,7 +1210,10 @@ async function pushTrip(t){if(!sb||!user||!t||(t.isDemo&&!t.remote))return;const
     const del=Object.keys(s[tb]).filter(id=>!(id in cur));if(del.length){const{error}=await sb.from(tb).delete().in('id',del);if(error)throw error}
     s[tb]=cur}
   if(first||!t.invite){const{data}=await sb.from('trips').select('invite_code,owner').eq('id',t.id).maybeSingle();if(data){t.invite=data.invite_code;t.owner=data.owner;saveLocal()}}}
-function queuePush(){if(!sb||!user)return;clearTimeout(pushT);setSync('저장 중');const t=T;pushT=setTimeout(()=>pushTrip(t).then(()=>setSync('동기화됨',true)).catch(e=>{console.error(e);setSync('동기화 실패')}),600)}
+// a trip with local edits not yet confirmed by the server: its realtime echoes must not overwrite them
+const dirty={};let pushSeq=0;
+function queuePush(){if(!sb||!user)return;clearTimeout(pushT);setSync('저장 중');const t=T;if(!t)return;dirty[t.id]=++pushSeq;const my=pushSeq;
+  pushT=setTimeout(()=>pushTrip(t).then(()=>{if(dirty[t.id]===my)delete dirty[t.id];setSync('동기화됨',true)}).catch(e=>{console.error(e);setSync('동기화 실패')}),600)}
 async function pullAll(){const{data:trips,error}=await sb.from('trips').select('*');if(error)throw error;const ids=trips.map(r=>r.id);const items={};
   for(const tb of TBS){if(!ids.length){items[tb]=[];continue}const{data,error:e}=await sb.from(tb).select('*').in('trip_id',ids);if(e)throw e;items[tb]=data}
   const next={};for(const r of trips){const t=fromTripRow(r,null);const s={trip:JSON.stringify(tripRow(t)),flights:{},stays:{},places:{},expenses:{}};
@@ -1217,9 +1226,9 @@ async function pullAll(){const{data:trips,error}=await sb.from('trips').select('
 function applyChange(p){const tb=p.table,nw=p.new||{},old=p.old||{};
   if(tb==='trip_users'){if(p.eventType==='INSERT'&&nw.user_id===user.id&&!S.trips[nw.trip_id])pullAll().catch(()=>{});return}
   if(tb==='trips'){const id=nw.id||old.id;if(p.eventType==='DELETE'){if(S.trips[id]&&S.trips[id].remote){delete S.trips[id];delete synced[id];if(S.cur===id){S.cur=Object.keys(S.trips)[0];T=S.trips[S.cur]||null;location.hash='#trips'}}}
-    else{const t=fromTripRow(nw,S.trips[id]);S.trips[id]=t;if(S.cur===id)T=t;(synced[id]=synced[id]||{trip:'',flights:{},stays:{},places:{},expenses:{}}).trip=JSON.stringify(tripRow(t))}}
+    else{if(dirty[id])return;const t0=fromTripRow(nw,S.trips[id]);if(synced[id]&&JSON.stringify(tripRow(t0))===synced[id].trip)return;const t=t0;S.trips[id]=t;if(S.cur===id)T=t;(synced[id]=synced[id]||{trip:'',flights:{},stays:{},places:{},expenses:{}}).trip=JSON.stringify(tripRow(t))}}
   else if(MAP[tb]){const id=nw.id||old.id;let tid=nw.trip_id||old.trip_id;if(!tid)for(const k in synced)if(synced[k][tb]&&id in synced[k][tb]){tid=k;break}const t=S.trips[tid];if(!t)return;const L=t[MAP[tb].l]=t[MAP[tb].l]||[];const i=L.findIndex(x=>x.id===id);const s=synced[tid]||(synced[tid]={trip:'',flights:{},stays:{},places:{},expenses:{}});
-    if(p.eventType==='DELETE'){if(i>=0)L.splice(i,1);delete s[tb][id]}else{const x=MAP[tb].from(nw);if(i>=0)L[i]=x;else L.push(x);s[tb][id]=JSON.stringify(MAP[tb].to(x,tid))}}
+    if(p.eventType==='DELETE'){if(i>=0)L.splice(i,1);delete s[tb][id]}else{const x=MAP[tb].from(nw);if(s[tb][id]===JSON.stringify(MAP[tb].to(x,tid)))return;if(i>=0&&dirty[tid])return;if(i>=0)L[i]=x;else L.push(x);s[tb][id]=JSON.stringify(MAP[tb].to(x,tid))}}
   else return;
   saveLocal();if(!ui.sheet)render()}
 function subscribe(){sb.channel('voya-'+user.id).on('postgres_changes',{event:'*',schema:'public'},p=>{try{applyChange(p)}catch(e){console.error(e)}}).subscribe()}
