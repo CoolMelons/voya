@@ -328,7 +328,15 @@ h1,h2,.sheet h3,.hero .city,.tc-city,.hf{font-family:'Poor Story','Noto Sans KR'
 
 .mren{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .joinq{margin-top:10px;padding:12px;border-radius:14px;background:var(--pri2);font-size:14px}.joinq .seg button.on{background:var(--pri);color:#fff}
-.mys{background:var(--card);border-radius:16px;padding:12px 14px;margin:10px 0;border:1.5px solid color-mix(in srgb,var(--pri) 35%,transparent)}.mys-h{font-size:13px;color:var(--mute);margin-bottom:6px}.mys-r{display:flex;align-items:center;gap:10px;min-height:40px}.mys-r span{flex:1}.mys-r b{white-space:nowrap}
+:root{--wsea:light-dark(#eef1f8,#141a33);--wland:light-dark(#d6dbe8,#2c3457);--wline:light-dark(#ffffff,#141a33);--wgrid:light-dark(#dde2ef,#262e50);--wvis:light-dark(#3346e6,#8190ff);--wwish:light-dark(#f0a24f,#e7a35a)}
+.wcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surf);border-radius:18px;padding:14px 16px;margin:6px 0 14px;border:0;color:inherit;box-shadow:var(--sh,0 2px 10px rgb(0 0 0/.05))}.wglobe{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--wvis) 14%,transparent);color:var(--wvis)}
+.wstat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}.wstat>div{background:var(--surf);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;font-size:14px;color:var(--mute)}.wstat b{font-size:36px;line-height:1.1;color:var(--ink)}.wstat small{font-size:13px}.wd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.wd.v{background:var(--wvis)}.wd.w{background:var(--wwish)}
+.wmap{position:relative;margin-top:12px;border-radius:20px;overflow:hidden;background:var(--surf)}.wmap canvas{display:block;width:100%;touch-action:none;cursor:grab}.wmap.globe canvas{aspect-ratio:1/1}.wmap.flat canvas{aspect-ratio:2/1.1}
+.wmode{position:absolute;top:10px;right:10px;display:flex;background:color-mix(in srgb,var(--surf) 85%,transparent);border-radius:999px;padding:3px;backdrop-filter:blur(8px)}.wmode button{min-height:32px;padding:0 12px;border-radius:999px;border:0;background:transparent;color:var(--mute);font-size:14px}.wmode button.on{background:var(--bg,#fff);color:inherit;font-weight:700;box-shadow:0 1px 4px rgb(0 0 0/.12)}
+.wzoom{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}.wzoom button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;border:0;background:color-mix(in srgb,var(--surf) 92%,transparent);font-size:22px;box-shadow:0 2px 8px rgb(0 0 0/.15);color:inherit}.wmsg{position:absolute;inset:auto 0 45% 0;text-align:center;color:var(--mute);margin:0}
+.wrow{display:flex;align-items:center;gap:6px;padding:4px 0}.wrn{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;color:inherit;text-align:left;padding:6px 0;min-height:0}.wfl{font-size:26px}.wb{min-height:34px;padding:0 10px;border-radius:999px;font-size:13px;border:1.5px solid var(--line,#ddd);background:none;color:var(--mute);white-space:nowrap}.wb.v.on{background:var(--wvis);border-color:var(--wvis);color:#fff}.wb.w.on{background:var(--wwish);border-color:var(--wwish);color:#fff}
+.wcont{padding:8px 2px}.wch{display:flex;justify-content:space-between;align-items:center}.wch span{color:var(--wvis);font-weight:700}.wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wchip{display:flex;align-items:center;gap:5px;min-height:32px;padding:0 10px 0 6px;border-radius:999px;border:0;background:color-mix(in srgb,var(--wvis) 9%,transparent);color:inherit}.wchip span{font-size:18px}.wchip small{font-size:13px}
+.mys{background:var(--surf);border-radius:16px;padding:12px 14px;margin:10px 0;border:1.5px solid color-mix(in srgb,var(--pri) 35%,transparent)}.mys-h{font-size:13px;color:var(--mute);margin-bottom:6px}.mys-r{display:flex;align-items:center;gap:10px;min-height:40px}.mys-r span{flex:1}.mys-r b{white-space:nowrap}
 .paym{display:grid;grid-template-columns:1fr 1fr;gap:8px}.paym button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:var(--surf);border:1.5px solid transparent;color:var(--mute);font-weight:600}.paym button.on{border-color:var(--pri);color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--surf))}
 .money{position:relative}.money .wset{position:absolute;top:12px;right:12px;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;background:rgb(255 255 255/.12);color:inherit;border:0;display:grid;place-items:center}.money .sub2{margin:-8px 0 8px;font-size:14px;opacity:.7}.xf .xv{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}.xf .xv small{font-size:12px;font-weight:500;opacity:.6}
 .money .orig{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:2px 0 8px;font-size:15px;opacity:.9}.money .orig i{font-style:normal;opacity:.6}
@@ -774,14 +782,107 @@ function applyOps(ops){const ll=o=>isFinite(+o.lat)&&+o.lat?{lat:+o.lat,lng:+o.l
   days().forEach(d=>dayPlaces(d).forEach((x,k)=>x.ord=k+1))}
 
 /* ---------- views ---------- */
+// ===== Travel map: visited / wish countries, per person =====
+const wl=(ko,en)=>LANG==='en'?en:ko;
+const CONT={AS:['아시아','Asia'],EU:['유럽','Europe'],NA:['북아메리카','North America'],SA:['남아메리카','South America'],OC:['오세아니아','Oceania'],AF:['아프리카','Africa'],AN:['남극','Antarctica']};
+const CORD=['AS','EU','NA','SA','OC','AF','AN'];
+const CMETA={"AD":"EU","AE":"AS","AF":"AS","AG":"NA","AI":"NA","AL":"EU","AM":"AS","AO":"AF","AQ":"AN","AR":"SA","AS":"OC","AT":"EU","AU":"OC","AW":"NA","AX":"EU","AZ":"AS","BA":"EU","BB":"NA","BD":"AS","BE":"EU","BF":"AF","BG":"EU","BH":"AS","BI":"AF","BJ":"AF","BL":"NA","BM":"NA","BN":"AS","BO":"SA","BQ":"NA","BR":"SA","BS":"NA","BT":"AS","BV":"AN","BW":"AF","BY":"EU","BZ":"NA","CA":"NA","CC":"AS","CD":"AF","CF":"AF","CG":"AF","CH":"EU","CI":"AF","CK":"OC","CL":"SA","CM":"AF","CN":"AS","CO":"SA","CR":"NA","CU":"NA","CV":"AF","CW":"NA","CX":"AS","CY":"EU","CZ":"EU","DE":"EU","DJ":"AF","DK":"EU","DM":"NA","DO":"NA","DZ":"AF","EC":"SA","EE":"EU","EG":"AF","EH":"AF","ER":"AF","ES":"EU","ET":"AF","FI":"EU","FJ":"OC","FK":"SA","FM":"OC","FO":"EU","FR":"EU","GA":"AF","GB":"EU","GD":"NA","GE":"AS","GF":"SA","GG":"EU","GH":"AF","GI":"EU","GL":"NA","GM":"AF","GN":"AF","GP":"NA","GQ":"AF","GR":"EU","GS":"AN","GT":"NA","GU":"OC","GW":"AF","GY":"SA","HK":"AS","HM":"AN","HN":"NA","HR":"EU","HT":"NA","HU":"EU","ID":"AS","IE":"EU","IL":"AS","IM":"EU","IN":"AS","IO":"AS","IQ":"AS","IR":"AS","IS":"EU","IT":"EU","JE":"EU","JM":"NA","JO":"AS","JP":"AS","KE":"AF","KG":"AS","KH":"AS","KI":"OC","KM":"AF","KN":"NA","KP":"AS","KR":"AS","KW":"AS","KY":"NA","KZ":"AS","LA":"AS","LB":"AS","LC":"NA","LI":"EU","LK":"AS","LR":"AF","LS":"AF","LT":"EU","LU":"EU","LV":"EU","LY":"AF","MA":"AF","MC":"EU","MD":"EU","ME":"EU","MF":"NA","MG":"AF","MH":"OC","MK":"EU","ML":"AF","MM":"AS","MN":"AS","MO":"AS","MP":"OC","MQ":"NA","MR":"AF","MS":"NA","MT":"EU","MU":"AF","MV":"AS","MW":"AF","MX":"NA","MY":"AS","MZ":"AF","NA":"AF","NC":"OC","NE":"AF","NF":"OC","NG":"AF","NI":"NA","NL":"EU","NO":"EU","NP":"AS","NR":"OC","NU":"OC","NZ":"OC","OM":"AS","PA":"NA","PE":"SA","PF":"OC","PG":"OC","PH":"AS","PK":"AS","PL":"EU","PM":"NA","PN":"OC","PR":"NA","PS":"AS","PT":"EU","PW":"OC","PY":"SA","QA":"AS","RE":"AF","RO":"EU","RS":"EU","RU":"EU","RW":"AF","SA":"AS","SB":"OC","SC":"AF","SD":"AF","SE":"EU","SG":"AS","SH":"AF","SI":"EU","SJ":"EU","SK":"EU","SL":"AF","SM":"EU","SN":"AF","SO":"AF","SR":"SA","SS":"AF","ST":"AF","SV":"NA","SX":"NA","SY":"AS","SZ":"AF","TC":"NA","TD":"AF","TF":"AN","TG":"AF","TH":"AS","TJ":"AS","TK":"OC","TL":"OC","TM":"AS","TN":"AF","TO":"OC","TR":"AS","TT":"NA","TV":"OC","TW":"AS","TZ":"AF","UA":"EU","UG":"AF","UM":"OC","US":"NA","UY":"SA","UZ":"AS","VA":"EU","VC":"NA","VE":"SA","VG":"NA","VI":"NA","VN":"AS","VU":"OC","WF":"OC","WS":"OC","XK":"EU","YE":"AS","YT":"AF","ZA":"AF","ZM":"AF","ZW":"AF"};
+const CNSHORT={HK:['홍콩','Hong Kong'],MO:['마카오','Macau'],MM:['미얀마','Myanmar'],PS:['팔레스타인','Palestine'],VA:['바티칸','Vatican City']};
+let _dnK=null,_dnE=null;
+function cnm(c,lg){const en=(lg||LANG)==='en';if(CNSHORT[c])return CNSHORT[c][en?1:0];try{if(!_dnK){_dnK=new Intl.DisplayNames(['ko'],{type:'region'});_dnE=new Intl.DisplayNames(['en'],{type:'region'})}return (en?_dnE:_dnK).of(c)||c}catch(e){return c}}
+const cflag=c=>/^[A-Z]{2}$/.test(c)?String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0))):'';
+const contOf=c=>{const k=CMETA[c];return k?CONT[k][LANG==='en'?1:0]:''};
+let _ccI=null;const ccNorm=s=>String(s||'').toLowerCase().replace(/[^a-z가-힣]/g,'');
+function ccIdx(){if(_ccI)return _ccI;const m={};Object.keys(CMETA).forEach(c=>{[cnm(c,'ko'),cnm(c,'en'),c].forEach(n=>{const k=ccNorm(n);if(k&&!m[k])m[k]=c})});
+  Object.entries({korea:'KR',southkorea:'KR',한국:'KR',대한민국:'KR',usa:'US',unitedstates:'US',미국:'US',uk:'GB',unitedkingdom:'GB',england:'GB',영국:'GB',hongkong:'HK',홍콩:'HK',macau:'MO',macao:'MO',마카오:'MO',czechrepublic:'CZ',czechia:'CZ',체코:'CZ',taiwan:'TW',대만:'TW',uae:'AE',unitedarabemirates:'AE',아랍에미리트:'AE',두바이:'AE',turkey:'TR',trkiye:'TR',터키:'TR',튀르키예:'TR',holland:'NL',네덜란드:'NL',vietnam:'VN',베트남:'VN',russia:'RU',러시아:'RU',미얀마:'MM',myanmar:'MM'}).forEach(([k,v])=>{m[ccNorm(k)]=v});return _ccI=m}
+function ccFrom(x){if(!x)return '';if(x.cc&&/^[A-Z]{2}$/.test(x.cc))return x.cc;const m=ccIdx();const c=CITY[x.cityId];return (c&&(m[ccNorm(c.cen)]||m[ccNorm(c.cko)]))||m[ccNorm(x.country)]||''}
+function meOf(t){const mu=t.memberUsers||{};const id=user&&user.id;if(id&&Object.values(mu).includes(id))return true;if((t.trip.members||[]).includes(myName()))return true;return !id||!Object.keys(mu).length}
+function worldAuto(){const td=ymd(new Date());const r={};Object.values(S.trips).forEach(t=>{if(!t||t.demo||t.isDemo||!t.trip||!t.trip.start||t.trip.start>td||!meOf(t))return;stopsOf(t).forEach(x=>{const c=ccFrom(x);if(!c)return;r[c]=r[c]||[];if(!r[c].includes(t.id))r[c].push(t.id)})});return r}
+function W(){S.worlds=S.worlds||{};const k=(user&&user.id)||'local';return S.worlds[k]||(S.worlds[k]={v:[],w:[],h:[],ts:0})}
+function worldSets(){const w=W(),auto=worldAuto();const vis=new Set([...Object.keys(auto).filter(c=>!w.h.includes(c)),...w.v]);const wish=new Set(w.w.filter(c=>!vis.has(c)));return {auto,vis,wish}}
+function worldSet(c,st){const w=W();const auto=worldAuto();w.v=w.v.filter(x=>x!==c);w.w=w.w.filter(x=>x!==c);w.h=w.h.filter(x=>x!==c);
+  if(st==='v'){if(!auto[c])w.v.push(c)}else{if(auto[c])w.h.push(c);if(st==='w')w.w.push(c)}w.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}worldPush()}
+let worldT=null,NOWORLD=false,worldPulled=false;
+function worldPush(){if(!sb||!user||NOWORLD)return;clearTimeout(worldT);worldT=setTimeout(async()=>{const w=W();try{const {error}=await sb.from('user_world').upsert({user_id:user.id,visited:w.v,wish:w.w,hidden:w.h,updated_at:new Date(w.ts||Date.now()).toISOString()});if(error&&/user_world|relation|schema cache/i.test(error.message||''))NOWORLD=true}catch(e){}},500)}
+async function worldPull(){if(worldPulled||!sb||!user||NOWORLD)return;worldPulled=true;try{const {data,error}=await sb.from('user_world').select('*').eq('user_id',user.id).maybeSingle();if(error){if(/user_world|relation|schema cache/i.test(error.message||''))NOWORLD=true;return}
+  const w=W();if(data){const ts=Date.parse(data.updated_at)||0;if(ts>(w.ts||0)){Object.assign(w,{v:data.visited||[],w:data.wish||[],h:data.hidden||[],ts});try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(ui.tab==='world')render()}else if(ts<(w.ts||0))worldPush()}else if(w.v.length||w.w.length||w.h.length)worldPush()}catch(e){worldPulled=false}}
+let GEO=null,geoP=null;
+function geoLoad(){return geoP||(geoP=new Promise((ok,no)=>{const go=async()=>{try{const t=await (await fetch('data/world.json')).json();const fc=VG.feature(t,t.objects.c);fc.features.forEach(f=>{f.id=f.id||(f.properties&&f.properties.a2);f._a=VG.geoArea(f);f._c=VG.geoCentroid(f)});GEO=fc;ok(fc)}catch(e){geoP=null;no(e)}};
+  if(window.VG)return go();const s=document.createElement('script');s.src='vendor/geo.js';s.onload=go;s.onerror=()=>{geoP=null;no(new Error('geo'))};document.head.appendChild(s)}))}
+const wm={mode:'globe',rot:[-127,-28,0],k:1,tx:0,ty:0,filt:'all',P:null};
+function wCol(){let pr=$('#wprobe');if(!pr){pr=document.createElement('i');pr.id='wprobe';pr.style.cssText='position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';document.body.appendChild(pr)}const g=k=>{pr.style.color=`var(${k})`;return getComputedStyle(pr).color};return {sea:g('--wsea'),land:g('--wland'),line:g('--wline'),grid:g('--wgrid'),v:g('--wvis'),w:g('--wwish')}}
+function wProj(W0,H0){if(wm.mode==='globe')return VG.geoOrthographic().scale(Math.min(W0,H0)/2*0.94*wm.k).translate([W0/2,H0/2]).rotate(wm.rot).clipAngle(90);
+  const P=VG.geoNaturalEarth1().fitExtent([[2,2],[W0-2,H0-2]],{type:'Sphere'});const s=P.scale(),t=P.translate();return P.scale(s*wm.k).translate([W0/2+(t[0]-W0/2)*wm.k+wm.tx,H0/2+(t[1]-H0/2)*wm.k+wm.ty])}
+function worldPaint(g,P,W0,H0,C,sets,filt,dotR,globe){const path=VG.geoPath(P,g);const {vis,wish}=sets;
+  g.beginPath();path({type:'Sphere'});g.fillStyle=C.sea;g.fill();
+  if(globe){g.beginPath();path(VG.geoGraticule10());g.strokeStyle=C.grid;g.lineWidth=.6;g.stroke()}
+  const dots=[];const cen=globe?[-P.rotate()[0],-P.rotate()[1]]:null;
+  for(const f of GEO.features){const c=f.id;const v=vis.has(c)&&filt!=='w',w=wish.has(c)&&filt!=='v';g.beginPath();path(f);g.fillStyle=v?C.v:w?C.w:C.land;g.fill();g.strokeStyle=C.line;g.lineWidth=.5;g.stroke();if((v||w)&&f._a<1.5e-4)dots.push([f,v?C.v:C.w])}
+  for(const [f,col] of dots){if(cen&&VG.geoDistance(f._c,cen)>Math.PI/2)continue;const p=P(f._c);if(!p)continue;g.beginPath();g.arc(p[0],p[1],dotR,0,7);g.fillStyle=col;g.fill();g.strokeStyle='#fff';g.lineWidth=dotR/2.5;g.stroke()}
+  if(globe){g.beginPath();path({type:'Sphere'});g.strokeStyle=C.grid;g.lineWidth=1;g.stroke()}}
+function drawWorld(){const cv=$('#wcv');if(!cv||!GEO)return;const dpr=Math.min(devicePixelRatio||1,2);const W0=cv.clientWidth,H0=cv.clientHeight;if(!W0)return;if(cv.width!==W0*dpr){cv.width=W0*dpr;cv.height=H0*dpr}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W0,H0);const P=wProj(W0,H0);wm.P=P;worldPaint(g,P,W0,H0,wCol(),worldSets(),wm.filt,4.5,wm.mode==='globe')}
+function worldHit(x,y){const P=wm.P;if(!P||!GEO)return '';const globe=wm.mode==='globe';const cen=globe?[-wm.rot[0],-wm.rot[1]]:null;const {vis,wish}=worldSets();
+  let best='',bd=14;for(const f of GEO.features){if(f._a>=1.5e-4||!(vis.has(f.id)||wish.has(f.id)))continue;if(cen&&VG.geoDistance(f._c,cen)>Math.PI/2)continue;const p=P(f._c);if(!p)continue;const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=f.id}}if(best)return best;
+  const ll=P.invert&&P.invert([x,y]);if(!ll||isNaN(ll[0]))return '';if(cen&&VG.geoDistance(ll,cen)>Math.PI/2)return '';for(const f of GEO.features)if(VG.geoContains(f,ll))return f.id;return ''}
+function worldBind(){const cv=$('#wcv');if(!cv||cv._b)return;cv._b=1;let st=null,mv=false,raf=0;const pend=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;drawWorld()})};
+  cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}st={x:e.clientX,y:e.clientY,rot:[...wm.rot],tx:wm.tx,ty:wm.ty};mv=false});
+  cv.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!mv&&Math.abs(dx)+Math.abs(dy)<6)return;mv=true;
+    if(wm.mode==='globe'){const s=0.35/wm.k;wm.rot=[st.rot[0]+dx*s,Math.max(-85,Math.min(85,st.rot[1]-dy*s)),0]}else{wm.tx=st.tx+dx;wm.ty=st.ty+dy}pend()});
+  const up=e=>{const was=st;st=null;if(was&&!mv){const r=cv.getBoundingClientRect();const c=worldHit(e.clientX-r.left,e.clientY-r.top);if(c)openSheet('wc',{c})}};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{st=null});
+  cv.addEventListener('wheel',e=>{e.preventDefault();wm.k=Math.max(1,Math.min(8,wm.k*(e.deltaY<0?1.15:1/1.15)));if(wm.k===1){wm.tx=0;wm.ty=0}pend()},{passive:false})}
+function wRow(c,sets){const st=sets.vis.has(c)?'v':sets.wish.has(c)?'w':'';return `<div class="wrow"><button class="wrn" data-act="wcopen" data-c="${c}"><span class="wfl">${cflag(c)}</span><span class="grow"><b>${esc(cnm(c))}</b><br><span class="sub">${esc(contOf(c))} · ${c}</span></span></button><button class="wb v ${st==='v'?'on':''}" data-act="wset" data-c="${c}" data-v="${st==='v'?'':'v'}">${wl('다녀옴','Been')}</button><button class="wb w ${st==='w'?'on':''}" data-act="wset" data-c="${c}" data-v="${st==='w'?'':'w'}">${wl('가고 싶음','Want')}</button></div>`}
+function wSearch(q){const box=$('#wres');if(!box)return;const k=ccNorm(q);if(!k){box.innerHTML='';return}const sets=worldSets();
+  const hits=Object.keys(CMETA).filter(c=>CMETA[c]!=='AN').map(c=>{const a=ccNorm(cnm(c,'ko')),b=ccNorm(cnm(c,'en'));const s=a.startsWith(k)||b.startsWith(k)?0:(a.includes(k)||b.includes(k)||c.toLowerCase()===k)?1:9;return [s,c]}).filter(x=>x[0]<9).sort((x,y)=>x[0]-y[0]||cnm(x[1]).localeCompare(cnm(y[1]))).slice(0,8);
+  box.innerHTML=hits.length?hits.map(([,c])=>wRow(c,sets)).join(''):`<div class="empty">${wl('찾는 나라가 없어요','No country found')}</div>`}
+function vWorld(){const sets=worldSets();const {vis,wish,auto}=sets;const conts=new Set([...vis].map(c=>CMETA[c]).filter(Boolean));
+  setTimeout(()=>{geoLoad().then(()=>{drawWorld();worldBind()}).catch(()=>{const e=$('#wmsg');if(e)e.textContent=wl('지도를 불러오지 못했어요','Could not load the map')})},0);setTimeout(worldPull,0);
+  const fseg=[['v',wl('다녀온 나라','Been')],['w',wl('가고 싶은 나라','Want to go')],['all',wl('전체','All')]];
+  const byC={};vis.forEach(c=>{const k=CMETA[c]||'AN';(byC[k]=byC[k]||[]).push(c)});
+  const chip=c=>`<button class="wchip" data-act="wcopen" data-c="${c}" title="${esc(cnm(c))}"><span>${cflag(c)}</span><small>${esc(cnm(c))}</small></button>`;
+  return `<h1>${wl('나의 여행 지도','My travel map')}</h1>
+  <div class="wstat"><div><span class="wd v"></span>${wl('다녀온 나라','Countries been')}<b>${vis.size}</b><small>${wl(conts.size+'개 대륙',conts.size+(conts.size===1?' continent':' continents'))}</small></div><div><span class="wd w"></span>${wl('가고 싶은 나라','Want to go')}<b>${wish.size}</b><small>&nbsp;</small></div></div>
+  <div class="seg">${fseg.map(([k,l])=>`<button class="${wm.filt===k?'on':''}" data-act="wfilt" data-v="${k}">${l}</button>`).join('')}</div>
+  <div class="wmap ${wm.mode}"><canvas id="wcv"></canvas><p id="wmsg" class="wmsg"></p>
+   <div class="wmode"><button class="${wm.mode==='globe'?'on':''}" data-act="wmode" data-v="globe">${wl('지구본','Globe')}</button><button class="${wm.mode==='flat'?'on':''}" data-act="wmode" data-v="flat">${wl('지도','Map')}</button></div>
+   <div class="wzoom"><button data-act="wzoom" data-v="1" aria-label="${wl('확대','Zoom in')}">+</button><button data-act="wzoom" data-v="-1" aria-label="${wl('축소','Zoom out')}">−</button></div></div>
+  <p class="note" style="text-align:center">${wl('나라를 누르면 다녀온 나라나 가고 싶은 나라로 바꿀 수 있어요. 여행 기록에 있는 나라는 자동으로 담겨요.','Tap a country to mark it. Countries from your trips are added automatically.')}</p>
+  <label class="f">${wl('나라 추가','Add a country')}<input id="wq" placeholder="${wl('나라 이름 (예: 포르투갈)','Country name (e.g. Portugal)')}" oninput="wSearch(this.value)" autocomplete="off"></label><div id="wres" class="list"></div>
+  <h2>${wl('대륙별','By continent')}</h2><div class="list">${CORD.filter(k=>k!=='AN'||byC.AN).map(k=>`<div class="wcont"><div class="wch"><b>${CONT[k][LANG==='en'?1:0]}</b><span>${(byC[k]||[]).length}</span></div>${(byC[k]||[]).length?`<div class="wchips">${byC[k].sort((a,b)=>cnm(a).localeCompare(cnm(b))).map(chip).join('')}</div>`:''}</div>`).join('')}</div>
+  ${wish.size?`<h2>${wl('가고 싶은 나라','Want to go')}</h2><div class="wchips">${[...wish].map(chip).join('')}</div>`:''}
+  <button class="wide" style="margin-top:18px" data-act="wpass">${wl('여권 이미지 만들기','Make passport image')}</button>`}
+function tripsOfC(c){const a=worldAuto()[c]||[];return a.map(id=>S.trips[id]).filter(Boolean).sort((x,y)=>y.trip.start.localeCompare(x.trip.start))}
+async function worldPassport(){await geoLoad();try{await document.fonts.load('40px "Poor Story"')}catch(e){}const sets=worldSets();const vis=[...sets.vis].sort((a,b)=>cnm(a).localeCompare(cnm(b)));const conts=new Set(vis.map(c=>CMETA[c]).filter(Boolean));
+  const W0=1080,H0=1350,cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const g=cv.getContext('2d');const F=(s,w)=>`${w||400} ${s}px "Poor Story","Apple SD Gothic Neo","Noto Sans KR",sans-serif`;
+  const bg=g.createLinearGradient(0,0,W0,H0);bg.addColorStop(0,'#1f2b78');bg.addColorStop(1,'#43207a');g.fillStyle=bg;g.fillRect(0,0,W0,H0);
+  const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+  const X=56,Y=56,CW=W0-112,CH=H0-112;rr(X,Y,CW,CH,44);g.fillStyle='#fbfaf6';g.fill();g.save();rr(X,Y,CW,CH,44);g.clip();
+  g.strokeStyle='rgba(70,80,200,.07)';g.lineWidth=2;for(let i=0;i<26;i++){g.beginPath();for(let x=X;x<=X+CW;x+=8){const y=Y+120+i*44+Math.sin((x+i*37)/70)*16;x===X?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}
+  g.fillStyle='#2b3bd6';g.fillRect(X,Y,CW,14);g.restore();
+  g.fillStyle='#1f2b78';g.font=F(46,700);g.textBaseline='alphabetic';g.fillText('VOYA',X+56,Y+104);g.fillStyle='#6b6f86';g.font=F(30);g.fillText(wl('여행 여권 · TRAVEL PASSPORT','TRAVEL PASSPORT'),X+190,Y+102);
+  g.textAlign='right';g.font=F(26);g.fillText(ymd(new Date()).replace(/-/g,'.'),X+CW-56,Y+102);g.textAlign='left';
+  g.fillStyle='#8a8ea3';g.font=F(26);g.fillText(wl('여권 소지자','Holder'),X+56,Y+178);g.fillStyle='#14172b';g.font=F(64,700);g.fillText(myName(),X+56,Y+246);
+  g.textAlign='right';g.fillStyle='#8a8ea3';g.font=F(26);g.fillText(wl('다녀온 나라','Countries'),X+CW-56,Y+178);g.fillStyle='#2b3bd6';g.font=F(84,700);const cnt=wl(vis.length+'개국',String(vis.length));const cw2=g.measureText(cnt).width;g.fillText(cnt,X+CW-56-130,Y+250);g.fillStyle='#4a4e66';g.font=F(32);g.fillText(wl(conts.size+'대륙',conts.size+' cont.'),X+CW-56,Y+250);g.textAlign='left';
+  const mx=X+48,my=Y+300,mw=CW-96,mh=Math.round(mw*0.52);g.save();rr(mx,my,mw,mh,28);g.clip();const P=VG.geoNaturalEarth1().fitExtent([[mx+10,my+10],[mx+mw-10,my+mh-10]],{type:'Sphere'});
+  worldPaint(g,P,mw,mh,{sea:'#eef0f8',land:'#d9dcea',line:'#ffffff',grid:'#e3e6f2',v:'#2b3bd6',w:'#d9dcea'},{vis:new Set(vis),wish:new Set()},'v',7,false);g.restore();
+  const fy=my+mh+40,cols=9,cell=(CW-112)/cols;g.font=`${Math.round(cell*0.62)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;g.textBaseline='top';
+  const shown=vis.slice(0,cols*3);shown.forEach((c,i)=>{const x=X+56+(i%cols)*cell,y=fy+Math.floor(i/cols)*(cell*0.92);g.fillText(cflag(c),x,y)});
+  if(vis.length>shown.length){g.fillStyle='#6b6f86';g.font=F(30);g.fillText('+'+(vis.length-shown.length),X+56+(shown.length%cols)*cell,fy+Math.floor(shown.length/cols)*(cell*0.92)+18)}
+  g.textBaseline='alphabetic';const yrs=Object.values(S.trips).filter(t=>t&&!t.demo&&!t.isDemo&&t.trip&&t.trip.start&&meOf(t)).map(t=>+t.trip.start.slice(0,4)).filter(Boolean);
+  g.strokeStyle='#e4e5ee';g.lineWidth=2;g.beginPath();g.moveTo(X+56,Y+CH-120);g.lineTo(X+CW-56,Y+CH-120);g.stroke();
+  g.fillStyle='#6b6f86';g.font=F(28);const ct=CORD.filter(k=>conts.has(k)).map(k=>CONT[k][LANG==='en'?1:0]).join(' · ');g.fillText(ct||wl('첫 나라를 담아 보세요','Add your first country'),X+56,Y+CH-70);
+  g.textAlign='right';g.fillText(yrs.length?`${Math.min(...yrs)} – ${Math.max(...yrs)}`:'',X+CW-56,Y+CH-70);g.textAlign='left';
+  return new Promise(ok=>cv.toBlob(b=>ok(b),'image/png'))}
+
 function render(){
   if(!gateOpen()){document.body.classList.add('locked');$('#view').innerHTML=loginView();const ti=$('#tname');if(ti)ti.innerHTML=BRAND;return}document.body.classList.remove('locked');
-  let t=(location.hash||'#trips').slice(1);if(t==='home')t='trip';if(t==='ai'){t='trip';history.replaceState(null,'','#trip');setTimeout(aiOpen,0)}ui.tab=['trips','trip','plan','map','wallet'].includes(t)?t:'trips';if(ui.tab!=='trips'&&!T)ui.tab='trips';
-  document.body.classList.toggle('athome',ui.tab==='trips');
+  let t=(location.hash||'#trips').slice(1);if(t==='home')t='trip';if(t==='ai'){t='trip';history.replaceState(null,'','#trip');setTimeout(aiOpen,0)}ui.tab=['trips','trip','plan','map','wallet','world'].includes(t)?t:'trips';if(ui.tab!=='trips'&&ui.tab!=='world'&&!T)ui.tab='trips';
+  document.body.classList.toggle('athome',ui.tab==='trips'||ui.tab==='world');
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===ui.tab||(a.dataset.t==='ai'&&!!ui.aiOpen)));if(ui.aiOpen)renderAI();
   $('#tname').dataset.act=ui.tab==='trips'?'':'gohome';
-  $('#tname').innerHTML=ui.tab==='trips'?BRAND:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg><span class="hf" style="overflow:hidden;text-overflow:ellipsis">${esc(tName(T))}</span>`;
-  $('#view').innerHTML=({trips:vTrips,trip:vHome,plan:vPlan,map:vMap,wallet:vWallet})[ui.tab]();
+  $('#tname').innerHTML=ui.tab==='trips'?BRAND:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg><span class="hf" style="overflow:hidden;text-overflow:ellipsis">${ui.tab==='world'?wl('나의 여행 지도','My travel map'):esc(tName(T))}</span>`;
+  $('#view').innerHTML=({trips:vTrips,trip:vHome,plan:vPlan,map:vMap,wallet:vWallet,world:vWorld})[ui.tab]();
   if(ui.tab==='map')drawMap();
 }
 const demoNote=()=>T.demo?`<p class="note">예시 여행이에요. 왼쪽 위 화살표로 내 여행 목록에 갈 수 있어요.</p>`:'';
@@ -815,7 +916,7 @@ function tCard(t){const imgs=coverImgs(t),img=imgs[0]||'',G='linear-gradient(180
   return `<div role="button" tabindex="0" class="tcard${img?' ph':''}${imgs.length>1?' ss':''}" data-act="tripgo" data-id="${t.id}" style="${bgStyle(imgs,G)}">${slides(imgs,G)}<span class="dd">${esc(tDday(t))}</span><span class="tc-b"><span class="tc-city">${esc(cityLabel(t)||t.trip.name)}</span>${autoName(t)?'':`<span class="tc-sub">${esc(tName(t))}</span>`}<span class="tc-sub">${esc(md(t.trip.start))} – ${esc(md(t.trip.end))} · ${Math.max(n-1,0)}박 ${n}일 · ${t.trip.members.length}명</span></span><button class="tmore" data-act="tmenu" data-id="${t.id}" aria-label="더보기"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>`}
 function vTrips(){const all=Object.values(S.trips);const now=all.filter(t=>tState(t)==='now'),up=all.filter(t=>tState(t)==='up').sort((a,b)=>a.trip.start.localeCompare(b.trip.start)),past=all.filter(t=>tState(t)==='past').sort((a,b)=>b.trip.start.localeCompare(a.trip.start));
   const sec=(h,arr)=>arr.length?`<h2>${h}</h2>${arr.map(tCard).join('')}`:'';
-  return `<h1>내 여행</h1>${sec('여행 중',now)}${sec('다가오는 여행',up)}
+  const ws=worldSets();return `<h1>내 여행</h1><button class="wcard" data-act="goworld"><span class="wglobe"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.8 5.7 3.8 9s-1.2 6.3-3.8 9c-2.6-2.7-3.8-5.7-3.8-9S9.4 5.7 12 3z"/></svg></span><span class="grow"><b>${wl('나의 여행 지도','My travel map')}</b><br><span class="sub">${wl(`다녀온 나라 ${ws.vis.size} · 가고 싶은 나라 ${ws.wish.size}`,`${ws.vis.size} been · ${ws.wish.size} want to go`)}</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>${sec('여행 중',now)}${sec('다가오는 여행',up)}
   <button class="newcard" data-act="tripnew"><span class="hic">+</span><span><b>새 여행 만들기</b><br><span class="sub">도시와 날짜만 고르면 돼요</span></span></button>
   ${sec('지난 여행',past)}${all.length?'':'<p class="note">아직 여행이 없어요.</p>'}`}
 function vHome(){setTimeout(()=>loadPhoto(T),0);const ds=days(),n=ds.length;const tot=T.expenses.reduce((s,e)=>s+krw(e),0);
@@ -955,6 +1056,11 @@ function openSheet(kind,arg){ui.sheet={kind,arg};$('#sb').innerHTML=SH[kind](arg
 function closeSheet(){ui.sheet=null;$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');document.body.style.overflow='';render()}
 const acts=(save,del)=>`<div class="acts">${del?`<button class="danger" data-act="${del[0]}" data-id="${del[1]}" data-confirm="한 번 더 누르면 삭제">삭제</button>`:''}<button data-act="close">취소</button><button class="pri" data-act="${save[0]}" data-id="${save[1]||''}">저장</button></div>`;
 const SH={
+ wc(a){const c=a.c;const sets=worldSets();const ts=tripsOfC(c);const st=sets.vis.has(c)?'v':sets.wish.has(c)?'w':'';
+  return `<h3><span style="font-size:1.4em;margin-right:6px">${cflag(c)}</span>${esc(cnm(c))}</h3><p class="note" style="margin:0 0 12px">${esc(contOf(c))}</p>
+  <div class="seg wseg">${[['v',wl('다녀왔어요','Been there')],['w',wl('가고 싶어요','Want to go')],['',wl('표시 안 함','None')]].map(([k,l])=>`<button class="${st===k?'on':''}" data-act="wset" data-c="${c}" data-v="${k}" data-close="1">${l}</button>`).join('')}</div>
+  ${ts.length?`<h2 style="margin-top:16px">${wl('이 나라 여행','Trips here')}</h2><div class="list">${ts.map(t=>`<button class="opt1" data-act="tripgo" data-id="${t.id}"><span class="grow">${esc(tName(t))}<br><span class="sub">${esc(t.trip.start.replace(/-/g,'.'))} – ${esc(t.trip.end.slice(5).replace('-','.'))}</span></span><span class="chk">›</span></button>`).join('')}</div><p class="note">${wl('여행 기록에서 자동으로 담겼어요. "표시 안 함"을 누르면 지도에서만 빠져요.','Added from your trips. "None" only hides it from the map.')}</p>`:''}`},
+ wpass(a){return `<h3>${wl('여권 이미지','Passport image')}</h3>${a.url?`<img src="${a.url}" alt="" style="width:100%;border-radius:16px;display:block">`:`<div class="empty"><span class="spin"></span></div>`}<p class="note">${wl('공유를 누르면 사진에 저장하거나 바로 보낼 수 있어요. 이미지를 길게 눌러 저장해도 돼요.','Share to save it to Photos or send it. You can also long-press the image.')}</p>${a.url?`<button class="wide" data-act="wshare">${wl('공유 / 저장','Share / Save')}</button>`:''}`},
  wcur(){const used=ui._wl||[HOME()];const L=[...new Set([...used,...curList(),...ALLC])].filter(c=>c===HOME()||rateOf(c));const cur=ui._wc||HOME();
   return `<h3>${LANG==='en'?'Currency for this trip':'이 여행 통화'}</h3><p class="note" style="margin:0 0 10px">${LANG==='en'?'Totals, settle-up and stats show in this currency, and new expenses start in it. Only this trip changes.':'총 지출·정산·통계가 이 통화로 보이고, 새 지출 입력도 이 통화로 시작해요. 이 여행에만 적용돼요.'}</p>${L.map(c=>`<button class="opt1 ${c===cur?'on':''}" data-act="wcurpick" data-v="${c}"><span class="grow">${c} · ${esc(cname(c))}${used.includes(c)&&c!==HOME()?`<br><span class="sub">${LANG==='en'?'used on this trip':'이 여행에서 씀'}</span>`:c===HOME()?`<br><span class="sub">${LANG==='en'?'home currency':'기준 통화'}</span>`:''}</span>${c===cur?'<span class="chk">✓</span>':''}</button>`).join('')}`},
  fabh(){return `<h3>추가하기</h3>
@@ -1059,7 +1165,15 @@ document.addEventListener('click',async ev=>{
   switch(a){
   case 'close':closeSheet();break;
   case 'fab':if(ui.tab==='wallet')openSheet('fabx');else if(ui.tab==='plan'||ui.tab==='map'){if(!days().length){toast('여행 날짜를 먼저 정하세요');return}const td=ymd(new Date());openSheet('place',{d:ui.tab==='map'&&ui.mapDay?ui.mapDay:days().includes(td)?td:days()[0]})}else openSheet('fabh');break;
-  case 'trips':case 'gohome':location.hash='#trips';break;
+  case 'trips':case 'goworld':location.hash='#world';break;
+  case 'wfilt':wm.filt=el.dataset.v;render();break;
+  case 'wmode':wm.mode=el.dataset.v;wm.k=1;wm.tx=0;wm.ty=0;render();break;
+  case 'wzoom':wm.k=Math.max(1,Math.min(8,wm.k*(el.dataset.v==='1'?1.5:1/1.5)));if(wm.k===1){wm.tx=0;wm.ty=0}drawWorld();break;
+  case 'wcopen':openSheet('wc',{c:el.dataset.c});break;
+  case 'wset':{worldSet(el.dataset.c,el.dataset.v);if(el.dataset.close)closeSheet();const q=$('#wq');const qv=q?q.value:'';if(ui.tab==='world'){const y=scrollY;render();const q2=$('#wq');if(q2&&qv){q2.value=qv;wSearch(qv)}scrollTo(0,y)}else render();break}
+  case 'wpass':{openSheet('wpass',{});const b=await worldPassport();ui._pass=new File([b],'voya-passport.png',{type:'image/png'});if(ui.sheet&&ui.sheet.kind==='wpass')openSheet('wpass',{url:URL.createObjectURL(b)});break}
+  case 'wshare':{const f=ui._pass;if(!f)break;if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{})}else{const a2=document.createElement('a');a2.href=URL.createObjectURL(f);a2.download=f.name;document.body.appendChild(a2);a2.click();a2.remove()}break}
+  case 'gohome':location.hash='#trips';break;
   case 'tripgo':S.cur=id;T=S.trips[id];ui.recs=null;ui.mapDay=null;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(ui.sheet)closeSheet();location.hash='#trip';break;
   case 'tripnew':openSheet('trip',{isNew:true});break;
   case 'settings':openSheet('settings');break;
