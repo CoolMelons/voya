@@ -825,13 +825,21 @@ function drawWorld(){const cv=$('#wcv');if(!cv||!GEO)return;const dpr=Math.min(d
 function worldHit(x,y){const P=wm.P;if(!P||!GEO)return '';const globe=wm.mode==='globe';const cen=globe?[-wm.rot[0],-wm.rot[1]]:null;const {vis,wish}=worldSets();
   let best='',bd=14;for(const f of GEO.features){if(f._a>=1.5e-4||!(vis.has(f.id)||wish.has(f.id)))continue;if(cen&&VG.geoDistance(f._c,cen)>Math.PI/2)continue;const p=P(f._c);if(!p)continue;const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=f.id}}if(best)return best;
   const ll=P.invert&&P.invert([x,y]);if(!ll||isNaN(ll[0]))return '';if(cen&&VG.geoDistance(ll,cen)>Math.PI/2)return '';for(const f of GEO.features)if(VG.geoContains(f,ll))return f.id;return ''}
-function worldBind(){const cv=$('#wcv');if(!cv||cv._b)return;cv._b=1;let st=null,mv=false,raf=0;const pend=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;drawWorld()})};
-  cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}st={x:e.clientX,y:e.clientY,rot:[...wm.rot],tx:wm.tx,ty:wm.ty};mv=false});
-  cv.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!mv&&Math.abs(dx)+Math.abs(dy)<6)return;mv=true;
+function worldBind(){const cv=$('#wcv');if(!cv||cv._b)return;cv._b=1;const pts=new Map();let st=null,mv=false,raf=0,pin=null;const pend=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;drawWorld()})};
+  const rel=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top,r.width,r.height]};
+  const zoomAt=(k,cx,cy,W0,H0)=>{k=Math.max(1,Math.min(12,k));if(wm.mode!=='globe'){const f=k/wm.k;wm.tx=(wm.tx-(cx-W0/2))*f+(cx-W0/2);wm.ty=(wm.ty-(cy-H0/2))*f+(cy-H0/2)}wm.k=k;if(k===1){wm.tx=0;wm.ty=0}};
+  cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===2){const [a,b]=[...pts.values()];pin={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,k:wm.k,tx:wm.tx,ty:wm.ty};st=null;mv=true;return}
+    st={x:e.clientX,y:e.clientY,rot:[...wm.rot],tx:wm.tx,ty:wm.ty};mv=false});
+  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pin&&pts.size>=2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1])||1;const r=cv.getBoundingClientRect();const cx=(a[0]+b[0])/2-r.left,cy=(a[1]+b[1])/2-r.top;zoomAt(pin.k*d/pin.d,cx,cy,r.width,r.height);pend();return}
+    if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!mv&&Math.abs(dx)+Math.abs(dy)<6)return;mv=true;
     if(wm.mode==='globe'){const s=0.35/wm.k;wm.rot=[st.rot[0]+dx*s,Math.max(-85,Math.min(85,st.rot[1]-dy*s)),0]}else{wm.tx=st.tx+dx;wm.ty=st.ty+dy}pend()});
-  const up=e=>{const was=st;st=null;if(was&&!mv){const r=cv.getBoundingClientRect();const c=worldHit(e.clientX-r.left,e.clientY-r.top);if(c)openSheet('wc',{c})}};
-  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{st=null});
-  cv.addEventListener('wheel',e=>{e.preventDefault();wm.k=Math.max(1,Math.min(8,wm.k*(e.deltaY<0?1.15:1/1.15)));if(wm.k===1){wm.tx=0;wm.ty=0}pend()},{passive:false})}
+  const end=e=>{pts.delete(e.pointerId);if(pin){if(pts.size<2)pin=null;if(pts.size===1){const [p0]=[...pts.values()];st={x:p0[0],y:p0[1],rot:[...wm.rot],tx:wm.tx,ty:wm.ty}}else st=null;return}
+    const was=st;st=null;if(e.type==='pointerup'&&was&&!mv){const [x,y]=rel(e);const now=Date.now();if(cv._lt&&now-cv._lt<300&&Math.hypot(x-cv._lx,y-cv._ly)<30){cv._lt=0;clearTimeout(cv._tt);const r=cv.getBoundingClientRect();zoomAt(wm.k*2>12?1:wm.k*2,x,y,r.width,r.height);pend();return}
+      cv._lt=now;cv._lx=x;cv._ly=y;clearTimeout(cv._tt);cv._tt=setTimeout(()=>{const c=worldHit(x,y);if(c)openSheet('wc',{c})},260)}};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('wheel',e=>{e.preventDefault();const [x,y,W0,H0]=rel(e);zoomAt(wm.k*(e.deltaY<0?1.15:1/1.15),x,y,W0,H0);pend()},{passive:false})}
 function wRow(c,sets){const st=sets.vis.has(c)?'v':sets.wish.has(c)?'w':'';return `<div class="wrow"><button class="wrn" data-act="wcopen" data-c="${c}"><span class="wfl">${cflag(c)}</span><span class="grow"><b>${esc(cnm(c))}</b><br><span class="sub">${esc(contOf(c))} · ${c}</span></span></button><button class="wb v ${st==='v'?'on':''}" data-act="wset" data-c="${c}" data-v="${st==='v'?'':'v'}">${wl('다녀옴','Been')}</button><button class="wb w ${st==='w'?'on':''}" data-act="wset" data-c="${c}" data-v="${st==='w'?'':'w'}">${wl('가고 싶음','Want')}</button></div>`}
 function wSearch(q){const box=$('#wres');if(!box)return;const k=ccNorm(q);if(!k){box.innerHTML='';return}const sets=worldSets();
   const hits=Object.keys(CMETA).filter(c=>CMETA[c]!=='AN').map(c=>{const a=ccNorm(cnm(c,'ko')),b=ccNorm(cnm(c,'en'));const s=a.startsWith(k)||b.startsWith(k)?0:(a.includes(k)||b.includes(k)||c.toLowerCase()===k)?1:9;return [s,c]}).filter(x=>x[0]<9).sort((x,y)=>x[0]-y[0]||cnm(x[1]).localeCompare(cnm(y[1]))).slice(0,8);
@@ -1168,7 +1176,7 @@ document.addEventListener('click',async ev=>{
   case 'trips':case 'goworld':location.hash='#world';break;
   case 'wfilt':wm.filt=el.dataset.v;render();break;
   case 'wmode':wm.mode=el.dataset.v;wm.k=1;wm.tx=0;wm.ty=0;render();break;
-  case 'wzoom':wm.k=Math.max(1,Math.min(8,wm.k*(el.dataset.v==='1'?1.5:1/1.5)));if(wm.k===1){wm.tx=0;wm.ty=0}drawWorld();break;
+  case 'wzoom':wm.k=Math.max(1,Math.min(12,wm.k*(el.dataset.v==='1'?1.5:1/1.5)));if(wm.k===1){wm.tx=0;wm.ty=0}drawWorld();break;
   case 'wcopen':openSheet('wc',{c:el.dataset.c});break;
   case 'wset':{worldSet(el.dataset.c,el.dataset.v);if(el.dataset.close)closeSheet();const q=$('#wq');const qv=q?q.value:'';if(ui.tab==='world'){const y=scrollY;render();const q2=$('#wq');if(q2&&qv){q2.value=qv;wSearch(qv)}scrollTo(0,y)}else render();break}
   case 'wpass':{openSheet('wpass',{});const b=await worldPassport();ui._pass=new File([b],'voya-passport.png',{type:'image/png'});if(ui.sheet&&ui.sheet.kind==='wpass')openSheet('wpass',{url:URL.createObjectURL(b)});break}
